@@ -2140,7 +2140,7 @@ go-to: ministries
 
 @serindorf_kpm
 view-if: sapd_formed == 1 and kpd_banned == 0 and sapd_r_coa == 1
-choose-if: give_up_chancelor == 0 and gdsu_r_coa == 0 and ldp_r_coa == 0;
+choose-if: give_up_chancelor == 0 and gdsu_r_coa == 0 and ldp_r_coa == 0
 on-arrival: chancellor = "Wilhelm Serindorf"; chancellor_party = 1; left_strength += 6; socialism += 1; reformist_dissent += 5; left_dissent -= 6; workers_sapd += 2; kpd_relation += 5; spd_leverge -= 5 if ddp_r_coa == 1;
 go-to: ministries
 
@@ -2174,7 +2174,7 @@ go-to: ministries
 
 @maller_spd
 view-if: spm_formed == 1
-choose-if: sapd_r_coa == 0 or z_r >= 20;
+choose-if: sapd_r_coa == 0 or z_r >= 20
 on-arrival: chancellor = "Gustav Maller"; chancellor_party = 6; workers_z += 1; spd_leverge += 5 if give_up_chancelor == 0; z_relation += 5 if give_up_chancelor == 0; revolutionaries_dissent += 6; left_dissent += 4;
 go-to: ministries
 
