@@ -886,34 +886,24 @@ Coalition Demands [? if liberal_coa >= 0: Liberals demand concessions. (We must 
 
 -@give_up_chancelor: Give up the position of Chancellorship.
 -@give_up_chancelor_2: Return our proposition of Chancellorship.
-
 -@give_up_eco: Fully give up on economic ministries.
 -@give_up_eco_2: Give up our Promice of economic ministries.
-
 -@promice_nationalisation: Promice no Nationalisations.
 -@promice_nationalisation_2: Give up our Promice of no Nationalisations.
-
 -@promice_traditions: Promice no interfernce in traditional culture and give up the cultural ministry.
 -@promice_traditions_2: Give up our Promice of no interfernce in traditional culture.
-
 -@promice_culture: Promice no interfernce in Church position.
 -@promice_culture_2: Give up our Promice of no interfernce in Church position.
-
 -@promice_land: Promice no Radical Land Reform.
 -@promice_land_2: Give up our Promice of no Radical Land Reform.
-
 -@promice_budget: Promice maintaing a Budget Surplus.
 -@promice_budget_2: Give up our Promice of maintaing a Budget Surplus.
-
 -@promice_internationale: Promice no Support for the International Left and Continue Liberal Foreign Policy.
 -@promice_internationale_2: Give up our Promice of no Support for the Foreign Policy.
-
 -@promice_army: Promice no Interference in the Army and Internal Police.
 -@promice_army_2: Give up our Promice of no Interference in the Army and Internal Police.
-
 -@promice_paramilitaries: Promice no involvment of Leftist Paramitaries and Protection for <span style="color: #bdc56c;">**DFVB**</span>.
 -@promice_paramilitaries_2: Give up our Promice of no involvment of Leftist Paramitaries and Protection for <span style="color: #bdc56c;">**DFVB**</span>.
-
 -@concede: Overall give up many of our minsterial positions. 
 -@break_kpm: We offer to break with <span style="color: #940000;">KPM</span>, to apease the Liberals.
 -@bribe: We can try to use our funds to smoothen the negotiations.
@@ -1197,9 +1187,9 @@ go-to: right_succed if (dnvp_path - gdsu_ideology + liberal_right/10 - ldp_ideol
 
 @right_succed
 
--@schmit_right
--@neuman_right
--@wesrap
+-@schmit_right: Schmidt of the <span style="color: #caa58b;">[+ dvp_name +]</span> becomes the next Chancellor.
+-@neuman_right: Hans Nauman of the <span style="color: #caa58b;">[+ dvp_name +]</span> becomes the next Chancellor.
+-@wesrap: Wesrap of the <span style="color: #caa58b;">[+ dvp_name +]</span> becomes the next Chancellor.
 
 @schmit_right
 choose-if: (dvp_r >= dnvp_r) and neuman_dead == 1
