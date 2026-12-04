@@ -979,7 +979,7 @@ go-to: coa_decisions
 promice_nationalisation
 
 @promice_culture
-view-if: gdsu_r_coa > 0 and promice_culture == 0;
+view-if: gdsu_r_coa > 0 and promice_culture == 0
 subtitle: This will certanly apease the <span style="color: #48ba48;">GDSU</span>.
 on-arrival: promice_culture = 1; coa_tention -= 8; liberal_coa -= 1;
 go-to: coa_decisions
@@ -994,7 +994,7 @@ go-to: coa_decisions
 promice_culture
 
 @promice_traditions
-view-if: (gdsu_r_coa > 0 or ldp_r_coa > 0) and promice_traditions == 0;
+view-if: (gdsu_r_coa > 0 or ldp_r_coa > 0) and promice_traditions == 0
 subtitle: This will certanly apease the <span style="color: #48ba48;">GDSU</span>.
 on-arrival: promice_traditions = 1; coa_tention -= 8; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1009,7 +1009,7 @@ go-to: coa_decisions
 promice_culture
 
 @promice_land
-view-if: promice_land == 0;
+view-if: promice_land == 0
 subtitle: We can give up our plans of a radical land reform. (this will enrage agrarians)
 on-arrival: promice_land = 1; coa_tention -= 8; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1017,14 +1017,14 @@ go-to: coa_decisions
 promice_land
 
 @promice_land_2
-view-if: promice_land == 1;
+view-if: promice_land == 1
 on-arrival: promice_land = 0; coa_tention += 8; liberal_coa += 1;
 go-to: coa_decisions
 
 promice_land
 
 @promice_budget
-view-if: promice_budget == 0;
+view-if: promice_budget == 0
 subtitle: This will restict us in our spending plans.
 on-arrival: promice_budget = 1; coa_tention -= 8; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1032,14 +1032,14 @@ go-to: coa_decisions
 promice_budget
 
 @promice_budget_2
-view-if: promice_budget == 1;
+view-if: promice_budget == 1
 on-arrival: promice_budget = 0; coa_tention += 8; liberal_coa += 1;
 go-to: coa_decisions
 
 promice_budget
 
 @promice_internationale
-view-if: promice_internationale == 0;
+view-if: promice_internationale == 0
 subtitle: We can give up our foreign policy. (this will be our break with the Internationale)
 on-arrival: promice_internationale = 1; coa_tention -= 5; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1047,14 +1047,14 @@ go-to: coa_decisions
 promice_internationale
 
 @promice_internationale_2
-view-if: promice_internationale == 0;
+view-if: promice_internationale == 0
 on-arrival: promice_internationale = 0; coa_tention -= 5; liberal_coa += 1;
 go-to: coa_decisions
 
 promice_internationale
 
 @promice_army
-view-if: promice_army == 0;
+view-if: promice_army == 0
 subtitle: We can promice to not interfer with the state forces and army affairs.
 on-arrival: promice_army = 1; coa_tention -= 8; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1062,7 +1062,7 @@ go-to: coa_decisions
 promice_army
 
 @promice_army_2
-view-if: promice_army == 1;
+view-if: promice_army == 1
 on-arrival: promice_army = 0; coa_tention += 8; liberal_coa += 1;
 go-to: coa_decisions
 
@@ -1070,7 +1070,7 @@ promice_army
 
 
 @promice_paramilitaries
-view-if: promice_paramilitaries == 0;
+view-if: promice_paramilitaries == 0
 subtitle: We can promice to protect Liberal Paramiltary 
 on-arrival: promice_paramilitaries = 1; coa_tention -= 5; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1079,7 +1079,7 @@ promice_paramilitaries
 
 
 @promice_paramilitaries_2
-view-if: promice_paramilitaries == 1;
+view-if: promice_paramilitaries == 1
 on-arrival: promice_paramilitaries = 0; coa_tention += 5; liberal_coa -= 1;
 go-to: coa_decisions
 
@@ -1192,7 +1192,7 @@ go-to: right_succed if (dnvp_path - gdsu_ideology + liberal_right/10 - ldp_ideol
 -@wesrap: Wesrap of the <span style="color: #caa58b;">[+ dvp_name +]</span> becomes the next Chancellor.
 
 @schmit_right
-choose-if: (dvp_r >= dnvp_r) and neuman_dead = 1
+choose-if: (dvp_r >= dnvp_r) and neuman_dead == 1
 on-arrival: {! 
 
 Q.foreign_minister = 'Fisher';
@@ -1276,7 +1276,7 @@ Q.pro_republic -= 1;
 The Center-Right coalition under Chancellor Schmit of the <span style="color: #caa58b;">[+ dvp_name +]</span>.
 
 @neuman_right
-choose-if: (dvp_r >= dnvp_r) and neuman_dead = 0
+choose-if: (dvp_r >= dnvp_r) and neuman_dead == 0
 on-arrival: {! 
 
 Q.foreign_minister = 'Fisher';
@@ -1882,7 +1882,7 @@ Q.pro_republic += 1;
 The Liberals Make a new government under the <span style="color: #48b94a;">GDSU</span> Chancellor Gustav Maller.
 
 @fisher
-choose-if: (dvp_r >= z_r) and neuman_dead = 1 and (ldp_right < (ldp_left + 3))
+choose-if: (dvp_r >= z_r) and neuman_dead == 1 and (ldp_right < (ldp_left + 3))
 on-arrival: {!
 Q.foreign_minister = 'Fisher';
 Q.foreign_minister_party = 9;
@@ -2132,14 +2132,14 @@ Now that we have our coalition talks in order we have to decide on chancellor.
 -@maller_spd: Gustav Maller of the GDSU will be the compromise chancellor.
 
 @serindor
-view-if: sapd_formed = 0;
+view-if: sapd_formed == 0
 choose-if: give_up_chancelor = 0 and gdsu_r_coa = 0 and ldp_r_coa = 0
 on-arrival: chancellor = "Wilhelm Serindorf"; chancellor_party = 3; left_strength += 6; socialism += 1; reformist_dissent += 5; left_dissent -= 6; revolutionaries_dissent -= 8; spd_leverge -= 5 if ddp_r_coa == 1;
 go-to: ministries
 
 
 @serindorf_kpm
-view-if: sapd_formed == 1 and kpd_banned == 0 and sapd_r_coa == 1;
+view-if: sapd_formed == 1 and kpd_banned == 0 and sapd_r_coa == 1
 choose-if: give_up_chancelor == 0 and gdsu_r_coa == 0 and ldp_r_coa == 0;
 on-arrival: chancellor = "Wilhelm Serindorf"; chancellor_party = 1; left_strength += 6; socialism += 1; reformist_dissent += 5; left_dissent -= 6; workers_sapd += 2; kpd_relation += 5; spd_leverge -= 5 if ddp_r_coa == 1;
 go-to: ministries
@@ -2150,30 +2150,30 @@ on-arrival: chancellor = "Hans Lieber"; chancellor_party = 3; spd_leverge -= 5 i
 go-to: ministries
 
 @adler
-view-if: spm_formed == 0;
+view-if: spm_formed == 0
 choose-if: give_up_chancelor == 0 and gdsu_r_coa == 0 and ldp_r_coa == 0
 on-arrival: chancellor = "Henrich Adler"; chancellor_party = 3; reformist_strength += 3; reformist_dissent -= 4; revolutionaries_dissent += 3; left_dissent += 2;
 go-to: ministries
 
 @adler_spm
-view-if: spm_formed == 1 and spm_r_coa;
-choose-if: ddp_r_coa == 1;
+view-if: spm_formed == 1 and spm_r_coa == 1
+choose-if: ddp_r_coa == 1
 on-arrival: chancellor = "Henrich Adler"; chancellor_party = 4; workers_spm += 1;
 go-to: ministries
 
 @diech
-view-if: ddp_r_coa == 1;
+view-if: ddp_r_coa == 1
 choose-if: sapd_r_coa == 1 or fvp_path == 1
 on-arrival: chancellor = "Fredrich Diech"; chancellor_party = 5; new_middle_ddp += 1; spd_leverge += 5 if give_up_chancelor == 0; ddp_relation += 5 if give_up_chancelor == 0; revolutionaries_dissent += 4; left_dissent += 2;
 go-to: ministries
 
 @level_spd
-view-if: ddp_r_coa == 1;
+view-if: ddp_r_coa == 1
 on-arrival: chancellor = "Johan Level"; chancellor_party = 5; new_middle_ddp += 1; spd_leverge += 5 if give_up_chancelor == 0; ddp_relation += 5 if give_up_chancelor == 0; revolutionaries_dissent += 5; left_dissent += 3;
 go-to: ministries
 
 @maller_spd
-view-if: spm_formed == 1;
+view-if: spm_formed == 1
 choose-if: sapd_r_coa == 0 or z_r >= 20;
 on-arrival: chancellor = "Gustav Maller"; chancellor_party = 6; workers_z += 1; spd_leverge += 5 if give_up_chancelor == 0; z_relation += 5 if give_up_chancelor == 0; revolutionaries_dissent += 6; left_dissent += 4;
 go-to: ministries
