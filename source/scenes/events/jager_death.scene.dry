@@ -22,22 +22,22 @@ What should be our official responce to his death?
 - @everyone: Ignore this event and use it to undermine the position of the <span style="color: #48b94a;">GDSU</span>.
 
 @parliment
-on-arrival: new_middle_z += 1; workers_z += 1; peasants_z += 1; pro_republic += 1; rural_z += 1; catholics_z += 1; gdsu_left += 2; z_relation += 5*gdsu_modifer; ddp_relation += 2*fvp_modifer; dvp_relation += 2*ldp_modifer; revolutionaries_dissent += 6; left_dissent += 6; center_dissent += 2; reformist_strength += 5; liberal_reconciliation += 1; lib_dissident += 3;
+on-arrival: new_middle_z += 1; workers_z += 1; peasants_z += 1; pro_republic += 1; rural_z += 1; catholics_z += 1; gdsu_left += 2; z_relation += 5*gdsu_modifier; ddp_relation += 2*fvp_modifier; dvp_relation += 2*ldp_modifier; revolutionaries_dissent += 6; left_dissent += 6; center_dissent += 2; reformist_strength += 5; liberal_reconciliation += 1; lib_dissident += 3;
 
 Our delegation asks for a minute of silence during the next Caversket session. It is suprising seeing <span style="color: #d61818;">socialists</span> go this far to commemorate a religous man, this raises may eyebrows not only of the <span style="color: #48b94a;">GDSU</span>, but also our own party members. It may be a breakthrough in our relations with the <span style="color: #48b94a;">GDSU</span>.
 
 @statment
-on-arrival: workers_z += 1; rural_z += 1; catholics_z += 1; gdsu_left += 2; z_relation += 3*gdsu_modifer; revolutionaries_dissent += 2; left_dissent += 2; reformist_strength += 3; lib_dissident += 1;
+on-arrival: workers_z += 1; rural_z += 1; catholics_z += 1; gdsu_left += 2; z_relation += 3*gdsu_modifier; revolutionaries_dissent += 2; left_dissent += 2; reformist_strength += 3; lib_dissident += 1;
 
 Our delegation shows thier greatest respects during the funeral of the passed father of the <span style="color: #dee03a;">Federation</span>. It may be a breakthrough in our relations with the <span style="color: #48b94a;">GDSU</span>.
 
 
 @statment_2
-on-arrival: gdsu_left += 1; z_relation += 1.5*gdsu_modifer; center_dissent -= 2; center_strength += 2;
+on-arrival: gdsu_left += 1; z_relation += 1.5*gdsu_modifier; center_dissent -= 2; center_strength += 2;
 
 Our statment is a safe opition, it doesn't alienate anyone, it shows respect to the passed, but it doesn't gain us any new allies. 
 
 @everyone
-on-arrival: workers_spd += 1; catholics_spd += 1; z_relation -= 4/gdsu_modifer; revolutionaries_dissent -= 4; left_dissent -= 4; revolutionaries_strength += 3; left_strength += 3; reformist_dissent += 6; reformist_strength -= 6; 
+on-arrival: workers_spd += 1; catholics_spd += 1; z_relation -= 4/gdsu_modifier; revolutionaries_dissent -= 4; left_dissent -= 4; revolutionaries_strength += 3; left_strength += 3; reformist_dissent += 6; reformist_strength -= 6; 
 
 Affaris of a rival party are none of our intrest, Jager betrayed the *Zeltbrin Coalition* and he shouldn't be commemorated by us. 

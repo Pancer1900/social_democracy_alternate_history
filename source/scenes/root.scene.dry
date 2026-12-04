@@ -96,7 +96,7 @@ Q.radicalization = 9;
 // Support for Pacifism within the SPD relative to 1928
 Q.pacifism = 6;
 // Support for democratic reform within the SPD relative to 1928
-Q.democratization = 11;
+Q.democratization = 10;
 // Support for a communist coalition relative to 1928
 Q.communist_coalition = 0;
 // economic_plan: have we adopted *any* economic plan?
@@ -207,9 +207,11 @@ Q.ppu_ally = 0;
 Q.fvp_ally = 0;
 Q.left_betray = 0;
 
+Q.vsp_lib = 0;
+
 Q.liberal_reconciliation = 0;
 Q.liberal_unity = 65;
-Q.liberal_allience = 2; // 0 - broken, 1 - national, 2 - full 
+Q.liberal_allience = 3; // 0 - broken, 1 - national, 2 - full 
 Q.liberal_right = 40;
 
 Q.z_relation = 35;
@@ -1454,7 +1456,7 @@ For more information on the politics and government of the Merkopian Federation,
 - @1928_historical: Begin (historical mode) *Hard Mode*
 
 @1928_easy
-on-arrival: difficulty = -2; resources = 5; dues = 5; z_relation = 45; dvp_relation = 40; budget = 5; fvp_modifer = 1.1; ldp_modifer = 1.1; gdsu_modifer = 1.1;
+on-arrival: difficulty = -2; resources = 5; dues = 5; z_relation = 45; dvp_relation = 40; budget = 5; fvp_modifier = 1.1; ldp_modifier = 1.1; gdsu_modifier = 1.1;
 go-to: 1928_main
 
 @1928_historical
@@ -1473,9 +1475,9 @@ Q.center_dissent = 25;
 Q.dpp_relation = 35;
 Q.z_relation = 35;
 Q.dvp_relation = 20;
-Q.fvp_modifer = 0.9;
-Q.ldp_modifer = 0.9;
-Q.gdsu_modifer = 0.9;
+Q.fvp_modifier = 0.9;
+Q.ldp_modifier = 0.9;
+Q.gdsu_modifier = 0.9;
 Q.budget = 3;
 Q.n_advisors = 4;
 

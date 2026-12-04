@@ -125,6 +125,8 @@ Q.leverage = Q.spd_r;
 Q.grand_coalition_failed = 0;
 // Reset government and ministers... Based on Brüning's 1930 govt
 Q.coalition_dissent = 0;
+Q.right_dissidnet = 0;
+Q.lib_dissident = 0;
 Q.kpd_coalition_dissent = 0;
 Q.spd_in_government = 0;
 Q.in_weimar_coalition = 0;
@@ -138,6 +140,17 @@ Q.spd_toleration = 0;
 Q.spd_caretaker = 0;
 
 Q.coalition_fail = 0;
+
+Q.give_up_chancelor = 0;
+Q.give_up_eco = 0;
+Q.promice_nationalisation = 0;
+Q.promice_culture = 0;
+Q.promice_land = 0;
+Q.promice_budget = 0;
+Q.promice_internationale = 0;
+Q.promice_army = 0;
+Q.promice_paramilitaries = 0;
+Q.promice_traditions = 0;
 
 Q.spd_in_government = 0;
 Q.ppu_in_government = 0;
@@ -199,7 +212,7 @@ Q.other_r = (Q.other_r != undefined ? parseFloat(Q.other_r.toFixed(1)) : 0);
 
 // coalitions - VDSPM
 Q.left_coalition = (Q.spd_r + Q.sapd_r + Q.spm_r + Q.asum_r + Q.vsp_r).toFixed(1);
-Q.progressive_coalition = (Q.spd_r + Q.sapd_r + Q.spm_r + Q.asum_r + Q.ddp_r + Q.zel_r).toFixed(1);
+Q.progressive_coalition = (Q.spd_r + Q.sapd_r + Q.spm_r + Q.asum_r + Q.ddp_r).toFixed(1);
 Q.progressive_coalition_2 = (Q.spd_r + Q.spm_r + Q.ddp_r + Q.zel_r ).toFixed(1);
 Q.popular_front_coalition = (Q.spd_r + Q.sapd_r + Q.spm_r + Q.asum_r + Q.z_r + Q.ddp_r + Q.vsp_r + Q.zel_r).toFixed(1);
 Q.weimar_coalition = (Q.spd_r + Q.ddp_r + Q.z_r + Q.spm_r + Q.vsp_r + Q.zel_r).toFixed(1);
@@ -292,6 +305,9 @@ Q.blpm_r_coa = 0;
 Q.coa_tention = 0;
 
 Q.failed = 0;
+
+Q.liberal_coa = 0;
+Q.socialist_coa = 0;
 
 Q.custom_coalition_r = Q.spd_r;
 
@@ -499,11 +515,11 @@ go-to: coalition_menu
 
 **Potential coalitions:**
 
-<span style="color: #dc0200;">Zel</span><span style="color: #ddd500;">tb</span><span style="color: #48b94a;">rin</span> Coalition (<span style="color: #dc0200;">**[+ spd_name +]**</span> + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span>): [+ weimar_coalition +]%
+<span style="color: #dc0200;">Zel</span><span style="color: #ddd500;">tb</span><span style="color: #48b94a;">rin</span> Coalition (<span style="color: #dc0200;">**[+ spd_name +]**</span>[? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span>): [+ weimar_coalition +]%
 
-[? if weimar_coalition < 50 and liberal_reconciliation >= 10: Wide - <span style="color: #dc0200;">Zel</span><span style="color: #ddd500;">tb</span><span style="color: #48b94a;">rin</span> Coalition (<span style="color: #dc0200;">**[+ spd_name +]**</span> + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span> + <span style="color: #4a9fde;">PPU</span>[? if blpm_formed = 1 : + <span style="color: #00e8ff;">BLPM</span> ?]): [+ zeltbrin_plus_coalition +]% ?]
+[? if weimar_coalition < 50 and liberal_reconciliation >= 10: Wide - <span style="color: #dc0200;">Zel</span><span style="color: #ddd500;">tb</span><span style="color: #48b94a;">rin</span> Coalition (<span style="color: #dc0200;">**[+ spd_name +]**</span>[? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span> + <span style="color: #4a9fde;">PPU</span>[? if blpm_formed = 1 : + <span style="color: #00e8ff;">BLPM</span> ?]): [+ zeltbrin_plus_coalition +]% ?]
 
-[? if liberal_reconciliation >= 12: Grand Coalition (<span style="color: #dc0200;">**[+ spd_name +]**</span> + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span> + <span style="color: #4a9fde;">PPU</span> + <span style="color: #caa58b;">[+ dvp_name +]</span> [? if blpm_formed = 1 : + <span style="color: #00e8ff;">BLPM</span> ?]): [+ grand_coalition +]% ?]
+[? if liberal_reconciliation >= 12: Grand Coalition (<span style="color: #dc0200;">**[+ spd_name +]**</span>[? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span> + <span style="color: #4a9fde;">PPU</span> + <span style="color: #caa58b;">[+ dvp_name +]</span> [? if blpm_formed = 1 : + <span style="color: #00e8ff;">BLPM</span> ?]): [+ grand_coalition +]% ?]
 
 Liberal Coalition (<span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span> + <span style="color: #4a9fde;">PPU</span> + [? if blpm_formed = 1 : + <span style="color: #00e8ff;">BLPM</span> ?] <span style="color: #caa58b;">[+ dvp_name +]</span>): [+ liberal_coalition +]%
 
@@ -549,6 +565,637 @@ There are some potential coalition arrangements.
 -@coalition: Maybe we can try some other coalition?
 
 # OPPOSITION COALITIONS - RIGHT
+
+@no_majority
+view-if: anti_democratic_coalition_r >= 50 or coalition_fail == 1
+subtitle: There is no vaiable Majority, the President will now face a dilema. He can try a presidential cabinet or call for a new election.
+
+
+@left
+subtitle: <span style="color: #dc0200;">**[+ spd_name +]**</span>[? if sapd_formed : + <span style="color: #940000;">KPM</span> ?][? if asum_formed: + <span style="color: #dd5b00;">ASUM</span> ?][? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> ([+ left_coalition +]%)
+view-if: left_coalition >= 45 and (sapd_formed > 0 or spm_formed > 0)
+choose-if: left_coalition >= 50 and (kpm_coa + spm_coa) >= 100
+unavailable-subtitle: [? if (kpm_coa + spm_coa) < 100: We do not have good enough relations with the other socialist parties. ?]
+on-arrival: sapd_r_coa = 1; spm_r_coa = 1; spd_r_coa = 1; vsp_r_coa = 1; asum_r_coa = 1;
+go-to: spd_calculation
+
+@prog_fro
+subtitle: <span style="color: #dc0200;">**[+ spd_name +]**</span>[? if sapd_formed : + <span style="color: #940000;">KPM</span> ?][? if asum_formed: + <span style="color: #dd5b00;">ASUM</span> ?][? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> ([+ progressive_coalition +]%)
+view-if: progressive_coalition >= 45 and sapd_formed > 0
+choose-if: progressive_coalition >= 50 and (kpm_coa + spm_coa) >= 115 and ddp_coa >= 70 and liberal_reconciliation >= 10
+unavailable-subtitle: [? if (kpm_coa + spm_coa) < 115: We do not have good enough relations with the other socialist parties. ?][? if ddp_coa < 70: We do not have good enough relations with the <span style="color: #ddd500;">FVP</span>. ?]
+on-arrival: sapd_r_coa = 1; spm_r_coa = 1; spd_r_coa = 1; vsp_r_coa = 1; asum_r_coa = 1; ddp_r_coa = 1; ddp_coa += 4; kpm_coa += 4;
+go-to: spd_calculation
+
+@popu
+subtitle: <span style="color: #dc0200;">**[+ spd_name +]**</span>[? if sapd_formed : + <span style="color: #940000;">KPM</span> ?][? if asum_formed: + <span style="color: #dd5b00;">ASUM</span> ?][? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48ba48;">GDSU</span> ([+ popular_front_coalition +]%)
+view-if: popular_front_coalition >= 45 and sapd_formed > 0
+choose-if: popular_front_coalition >= 50 and (kpm_coa + spm_coa) >= 130 and ddp_coa >= 70 and gdsu_coa >= 70 and liberal_reconciliation >= 18 and liberal_allience != 2
+unavailable-subtitle: [? if (kpm_coa + spm_coa) < 130: We do not have good enough relations with the other socialist parties. ?][? if gdsu_coa < 70: We do not have good enough relations with the <span style="color: #48ba48;">GDSU</span>. ?][? if fvp_coa < 70: We do not have good enough relations with the <span style="color: #ddd500;">FVP</span>. ?][? if liberal_reconciliation < 18: The Liberal Parties do not trust us enough to enter into a goverment with communists. ?]
+on-arrival: sapd_r_coa = 1; spm_r_coa = 1; spd_r_coa = 1; vsp_r_coa = 1; asum_r_coa = 1; ddp_r_coa = 1; z_r_coa = 1; ddp_coa += 4; kpm_coa += 4; gdsu_coa += 4;
+go-to: spd_calculation
+
+@prog
+subtitle: <span style="color: #dc0200;">**[+ spd_name +]**</span>[? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> ([+ progressive_coalition_2 +]%)
+view-if: progressive_coalition_2 >= 45
+choose-if: progressive_coalition_2 >= 50 and ddp_coa >= 65 and liberal_reconciliation >= 8
+unavailable-subtitle: [? if ddp_coa < 65: We do not have good enough relations with the <span style="color: #ddd500;">FVP</span> and they do not trust us enough. ?]
+on-arrival: spm_r_coa = 1; spd_r_coa = 1; vsp_r_coa = 1; ddp_r_coa = 1; ddp_coa += 2;
+go-to: spd_calculation
+
+@zelt
+view-if: weimar_coalition >= 45 and liberal_reconciliation >= 8
+subtitle: <span style="color: #dc0200;">**[+ spd_name +]**</span>[? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48ba48;">GDSU</span> ([+ weimar_coalition +]%)
+choose-if: weimar_coalition >= 50 and ddp_coa >= 65 and gdsu_coa >= 65 and liberal_reconciliation >= 12 and liberal_allience != 2
+unavailable-subtitle: [? if gdsu_coa < 65: We do not have good enough relations with the <span style="color: #48ba48;">GDSU</span>. ?][? if fvp_coa < 70: We do not have good enough relations with the <span style="color: #ddd500;">FVP</span>. ?][? if liberal_reconciliation < 12: The Liberal Parties do not trust us enough to enter into a goverment with us. ?][? if liberal_allience == 2: The Liberal Alliane against us is too stong. ?]
+on-arrival: spm_r_coa = 1; spd_r_coa = 1; vsp_r_coa = 1; ddp_r_coa = 1; z_r_coa = 1; ddp_coa += 4; gdsu_coa += 4;
+go-to: spd_calculation
+
+@zelt_whide
+view-if: zeltbrin_plus_coalition >= 50 and weimar_coalition <= 50 and liberal_reconciliation >= 10
+subtitle: <span style="color: #dc0200;">**[+ spd_name +]**</span>[? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span> + <span style="color: #4a9fde;">PPU</span>[? if blpm_formed = 1 : + <span style="color: #00e8ff;">BLPM</span> ?] ([+ zeltbrin_plus_coalition +]%)
+choose-if: zeltbrin_plus_coalition >= 50 and ddp_coa >= 65 and gdsu_coa >= 65 and liberal_reconciliation >= 14 and ppu_coa >= 65 and other_coa >= 60 and liberal_allience != 2
+unavailable-subtitle: [? if gdsu_coa < 65: We do not have good enough relations with the <span style="color: #48ba48;">GDSU</span>. ?][? if fvp_coa < 65: We do not have good enough relations with the <span style="color: #ddd500;">FVP</span>. ?][? if liberal_reconciliation < 14: The Liberal Parties do not trust us enough to enter into a goverment with us. ?][? if liberal_allience == 2: The Liberal Alliane against us is too stong. ?]
+on-arrival: spm_r_coa = 1; spd_r_coa = 1; vsp_r_coa = 1; ddp_r_coa = 1; z_r_coa = 1; ppu_r_coa = 1; ppu_coa += 4; ddp_coa += 4; gdsu_coa += 4;
+go-to: spd_calculation
+
+@grand
+view-if: grand_coalition >= 50 and zeltbrin_plus_coalition <= 50 and liberal_reconciliation >= 16 and center_right_coalition <= 50
+subtitle: <span style="color: #dc0200;">**[+ spd_name +]**</span>[? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> + <span style="color: #ddd500;">FVP</span> + <span style="color: #48ba48;">GDSU</span> + <span style="color: #4b9fde;">PPU</span>[? if blpm_formed : + <span style="color: #00e8ff;">BLPM</span> ?] + <span style="color: #caa58b;">[+ dvp_name +]</span> + Other([+ grand_coalition +]%)
+choose-if: grand_coalition >= 50 and liberal_reconciliation >= 20 and (fvp_coa + gdsu_coa) >= 140 and ldp_coa >= 65 and ppu_coa >= 65 and ppu_coa >= 65 and other_coa >= 60 and liberal_allience == 0
+on-arrival: spm_r_coa = 1; spd_r_coa = 1; vsp_r_coa = 1; ddp_r_coa = 1; z_r_coa = 1; ppu_r_coa = 1; dvp_r_coa = 1; ldp_coa += 4; ppu_coa += 4; ddp_coa += 4; gdsu_coa += 4;
+unavailable-subtitle: [? if (fvp_coa + gdsu_coa) <= 140: We do not have good enough relations with the left Liberals. ?][? if ldp_coa < 65: The <span style="color: #caa58b;">[+ dvp_name +]</span>, is unwilling to compromise at all. ?][? if liberal_reconciliation < 20: The Liberal Parties do not trust us enough to enter into a goverment with us. ?][? if liberal_allience != 0: The Liberal Alliane against us is too stong. ?]
+go-to: spd_calculation
+
+@coalition
+
+Current Caversket Support: [+ custom_coalition_r +]%
+
+**Coalition:** [? if sapd_r_coa = 1: <span style="color: #940000;">KPM</span> ?][? if asum_r_coa = 1: <span style="color: #dd5b00;">ASUM</span> ?] <span style="color: #dc0200;">**[+ spd_name +]**</span> [? if spm_r_coa = 1: <span style="color: #ff1919;">SPM</span> ?][? if ddp_r_coa = 1: <span style="color: #ddd500;">FVP</span> ?][? if gdsu_r_coa = 1: <span style="color: #48ba48;">GDSU</span> ?][? if blpm_r_coa = 1: <span style="color: #00e8ff;">BLPM</span> ?][? if ppu_r_coa = 1: <span style="color: #4b9fde;">PPU</span> ?][? if ldp_r_coa = 1: <span style="color: #caa58b;">[+ dvp_name +]</span> ?]
+
+[? if sapd_r_coa = 2 or ddp_r_coa = 2: *Toleration:* [? if sapd_r_coa = 2: <span style="color: #940000;">KPM</span> ?][? if asum_r_coa = 2: <span style="color: #dd5b00;">ASUM</span> ?][? if ddp_r_coa = 2: <span style="color: #ddd500;">FVP</span> ?] ?]
+
+Opposition: [? if sapd_r_coa = 0 and sapd_formed = 1: <span style="color: #940000;">KPM</span> ?][? if asum_r_coa = 0 and asum_formed = 1: <span style="color: #dd5b00;">ASUM</span> ?][? if spm_r_coa = 0 and spm_formed = 1: <span style="color: #ff1919;">SPM</span> ?][? if ddp_r_coa = 0: <span style="color: #ddd500;">FVP</span> ?][? if gdsu_r_coa = 0: <span style="color: #48ba48;">GDSU</span> ?][? if blpm_r_coa = 0 and blpm_formed = 1: <span style="color: #00e8ff;">BLPM</span> ?][? if ppu_r_coa = 0: <span style="color: #4b9fde;">PPU</span> ?][? if ldp_r_coa = 0: <span style="color: #caa58b;">[+ dvp_name +]</span> ?]
+
+-@kpm_gov: We should try a colaition with the <span style="color: #940000;">KPM</span>.
+-@kpm_tol: Maybe we can try to get <span style="color: #940000;">KPM</span> toleration.
+-@kpm_gov_drop: Leave the <span style="color: #940000;">KPM</span> out of the coalition.
+-@kpm_tol_drop: Drop the <span style="color: #940000;">KPM</span> toleration.
+-@asum_gov: We should try a colaition with the <span style="color: #dd5b00;">ASUM</span>.
+-@asum_tol: Maybe we can try to get <span style="color: #dd5b00;">ASUM</span> toleration.
+-@asum_gov_drop: Leave the <span style="color: #dd5b00;">ASUM</span> out of the coalition.
+-@asum_tol_drop: Drop the <span style="color: #dd5b00;">ASUM</span> toleration.
+-@spm_gov: We should try a colaition with the <span style="color: #ff1919;">SPM</span>.
+-@spm_gov_drop: Leave the <span style="color: #ff1919;">SPM</span> out of the coalition.
+-@vsp_gov: We should try a colaition with the <span style="color: #ff7b00;">VSP</span>.
+-@vsp_gov_drop: Leave the <span style="color: #ff7b00;">VSP</span> out of the coalition.
+-@fvp_gov: We should try a colaition with the <span style="color: #ddd500;">FVP</span>. (Includes <span style="color: #87c4df;">TEL</span>)
+-@fvp_tol: Maybe we can try to get <span style="color: #ddd500;">FVP</span> toleration. (Includes <span style="color: #87c4df;">TEL</span>)
+-@fvp_gov_drop: Leave the <span style="color: #ddd500;">FVP</span> out of the coalition.
+-@fvp_tol_drop: Drop the <span style="color: #ddd500;">FVP</span> toleration.
+-@gdsu_gov: We should try a colaition with the <span style="color: #48ba48;">GDSU</span>.
+-@gdsu_tol: Maybe we can try to get <span style="color: #48ba48;">GDSU</span> toleration.
+-@gdsu_gov_drop: Leave the <span style="color: #48ba48;">GDSU</span> out of the coalition.
+-@gdsu_tol_drop: Drop the <span style="color: #48ba48;">GDSU</span> toleration.
+-@blpm_gov: We should try a colaition with the <span style="color: #00e8ff;">BLPM</span>.
+-@blpm_gov_drop: Leave the <span style="color: #00e8ff;">BLPM</span> out of the coalition.
+-@ppu_gov: We should try a colaition with the <span style="color: #4b9fde;">PPU</span>.
+-@ppu_gov_drop: Leave the <span style="color: #4b9fde;">PPU</span> out of the coalition.
+-@ldp_gov: We should try a colaition with the <span style="color: #caa58b;">[+ dvp_name +]</span>.
+-@ldp_gov_drop: Leave the <span style="color: #caa58b;">[+ dvp_name +]</span> out of the coalition.
+-@custom: We can try this arrnagment to work.
+-@return: Return to the "normal" coalitions.
+
+@return
+go-to: coalition_menu
+
+@kpm_gov
+view-if: sapd_formed > 0 and sapd_r_coa = 0
+choose-if: kpm_coa >= 65
+on-arrival: sapd_r_coa = 1; custom_coalition_r += sapd_r; fvp_coa -= 10/fvp_modifier; gdsu_coa -= 15/gdsu_modifier; ppu_coa -= 10; blpm_coa -= 15; ldp_coa -= 25/ldp_modifier;
+go-to: coalition 
+
+@kpm_tol
+view-if: sapd_formed > 0 and sapd_r_coa = 0
+choose-if: kpm_coa >= 55
+on-arrival: sapd_r_coa = 2; custom_coalition_r += sapd_r; fvp_coa -= 8/fvp_modifier; gdsu_coa -= 12/gdsu_modifier; ppu_coa -= 8; blpm_coa -= 12; ldp_coa -= 20/ldp_modifier;
+go-to: coalition
+
+@kpm_gov_drop
+view-if: sapd_formed > 0 and sapd_r_coa = 1
+on-arrival: sapd_r_coa = 0;  custom_coalition_r -= sapd_r; fvp_coa += 10/fvp_modifier; gdsu_coa += 15/gdsu_modifier; ppu_coa += 10; blpm_coa += 15; ldp_coa += 25/ldp_modifier;
+go-to: coalition
+
+@kpm_tol_drop
+view-if: sapd_formed > 0 and sapd_r_coa = 2
+on-arrival: sapd_r_coa = 0; custom_coalition_r -= sapd_r; fvp_coa += 8/fvp_modifier; gdsu_coa += 12/gdsu_modifier; ppu_coa += 8; blpm_coa += 15; ldp_coa += 20/ldp_modifier;
+go-to: coalition
+
+@asum_gov
+view-if: asum_formed > 0 and asum_r_coa = 0
+choose-if: (kpm_coa + spm_coa) >= 110
+on-arrival: asum_r_coa = 1; custom_coalition_r += asum_r; fvp_coa -= 8/fvp_modifier; gdsu_coa -= 12/gdsu_modifier; ppu_coa -= 8; blpm_coa -= 12; ldp_coa -= 20/ldp_modifier;
+go-to: coalition
+
+@asum_tol
+view-if: asum_formed > 0 and asum_r_coa = 0
+choose-if: (kpm_coa + spm_coa) >= 100
+on-arrival: asum_r_coa = 2; custom_coalition_r += asum_r; fvp_coa -= 5/fvp_modifier; gdsu_coa -= 10/gdsu_modifier; ppu_coa -= 8; blpm_coa -= 12; ldp_coa -= 20/ldp_modifier;
+go-to: coalition
+
+@asum_gov_drop
+view-if: asum_formed > 0 and asum_r_coa = 1
+on-arrival: asum_r_coa = 0; custom_coalition_r -= asum_r; fvp_coa += 8/fvp_modifier; gdsu_coa += 12/gdsu_modifier; ppu_coa += 8; blpm_coa += 12; ldp_coa += 20/ldp_modifier;
+go-to: coalition 
+
+@asum_tol_drop
+view-if: asum_formed > 0 and asum_r_coa = 2
+on-arrival: asum_r_coa = 0; custom_coalition_r -= asum_r; fvp_coa += 5/fvp_modifier; gdsu_coa += 10/gdsu_modifier; ppu_coa += 8; blpm_coa += 12; ldp_coa += 20/ldp_modifier;
+go-to: coalition
+
+@spm_gov
+view-if: spm_formed > 0 and spm_r_coa = 0
+choose-if: spm_coa >= 60
+on-arrival: spm_r_coa = 1; custom_coalition_r += spm_r; 
+go-to: coalition
+
+@spm_gov_drop
+view-if: spm_formed > 0 and spm_r_coa = 1
+on-arrival: spm_r_coa = 0; custom_coalition_r -= spm_r;
+go-to: coalition
+
+@vsp_gov
+view-if: spm_formed > 0 and vsp_r_coa = 0
+choose-if: (spm_coa + fvp_coa) >= 100
+on-arrival: vsp_r_coa = 1; custom_coalition_r += vsp_r; 
+go-to: coalition
+
+@vsp_gov_drop
+view-if: vsp_r_coa = 1
+on-arrival: vsp_r_coa = 0; custom_coalition_r -= vsp_r;
+go-to: coalition
+
+@fvp_gov
+choose-if: fvp_coa >= 65 and ddp_r_coa = 0
+on-arrival: ddp_r_coa = 1; custom_coalition_r += ddp_r; custom_coalition_r += zel_r;
+go-to: coalition
+
+@fvp_tol
+choose-if: fvp_coa >= 60 and ddp_r_coa = 0
+on-arrival: ddp_r_coa = 2; custom_coalition_r += ddp_r; custom_coalition_r += zel_r;
+go-to: coalition
+
+@fvp_gov_drop
+view-if: ddp_r_coa = 1
+on-arrival: ddp_r_coa = 0; custom_coalition_r -= ddp_r; custom_coalition_r -= zel_r;
+go-to: coalition
+
+@fvp_tol_drop
+view-if: ddp_r_coa = 2
+on-arrival: ddp_r_coa = 0; custom_coalition_r -= ddp_r; custom_coalition_r -= zel_r;
+go-to: coalition
+
+@gdsu_gov
+view-if: gdsu_coa >= 50
+choose-if: gdsu_coa >= 60 and gdsu_r_coa = 0
+on-arrival: gdsu_r_coa = 1; custom_coalition_r += z_r; kpm_coa += 5 if gdsu_ideology >= 2; kpm_coa -= 15;
+go-to: coalition
+
+@gdsu_gov_drop
+view-if: gdsu_r_coa = 1
+on-arrival: asum_r_coa = 0; custom_coalition_r -= z_r; kpm_coa -= 5 if gdsu_ideology >= 2; kpm_coa += 15;
+go-to: coalition
+
+@ppu_gov
+view-if: ppu_coa >= 50
+choose-if: ppu_coa >= 60 and ppu_r_coa = 0
+on-arrival: ppu_r_coa = 1; custom_coalition_r += ppu_r; kpm_coa += 5 if ppu_path >= 1; kpm_coa -= 15;
+go-to: coalition
+
+@ppu_gov_drop
+view-if: ppu_r_coa = 1
+on-arrival: ppu_r_coa = 0; custom_coalition_r -= ppu_r; kpm_coa -= 5 if ppu_path >= 1; kpm_coa += 15;
+go-to: coalition
+
+@blpm_gov
+view-if: blpm_formed > 0 and blpm_r_coa = 0 and blpm_coa >= 50
+choose-if: blpm_coa >= 60
+on-arrival: blpm_r_coa = 1; custom_coalition_r += blpm_r; kpm_coa -= 15;
+go-to: coalition
+
+@blpm_gov_drop
+view-if: blpm_formed > 0 and blpm_r_coa = 1 
+on-arrival: blpm_r_coa = 0; custom_coalition_r -= blpm_r; kpm_coa += 15;
+go-to: coalition
+
+@ldp_gov
+view-if: ldp_coa >= 50 and liberal_reconciliation >= 18
+choose-if: ldp_coa >= 60 and ldp_r_coa = 0
+on-arrival: ldp_r_coa = 1; custom_coalition_r += dvp_r; kpm_coa -= 20;
+go-to: coalition
+
+@ldp_gov_drop
+view-if: ldp_r_coa = 1
+on-arrival: ldp_r_coa = 0; custom_coalition_r -= dvp_r; kpm_coa += 20;
+go-to: coalition
+
+@custom
+choose-if: custom_coalition_r >= 50
+go-to: spd_calculation
+
+@spd_calculation
+on-arrival: {!
+
+Q.spd_leverge = 0;
+Q.liberal_coa = 0;
+
+Q.fvp_coa -= Q.party_policy_main*2;
+Q.ppu_coa -= Q.party_policy_main*2;
+Q.gdsu_coa -= Q.party_policy_main*3;
+Q.ldp_coa -= Q.party_policy_main*4; 
+
+Q.fvp_coa -= Q.liberal_allience*3;
+Q.ppu_coa -= Q.liberal_allience*3;
+Q.gdsu_coa -= Q.liberal_allience*4;
+Q.ldp_coa -= Q.liberal_allience*5;
+
+if(z_r_coa > 0 || ldp_r_coa > 0 || ddp_r_coa > 0 || ppu_r_coa > 0)
+{
+Q.coa_tention += (20 - Q.democratization);
+Q.liberal_coa += 1;
+}
+
+if(Q.liberal_allience >= 1)
+{
+Q.liberal_coa += liberal_allience;
+Q.liberal_allience -= 1;
+}
+
+if(Q.ldp_r_coa > 0 && Q.ldp_coa <= 65)
+{
+Q.failed = 1; Q.coa_tention += Q.ldp_coa - 65;
+Q.liberal_coa += 1;
+}
+
+if(Q.blpm_r_coa > 0 && Q.blpm_coa <= 65)
+{Q.failed = 1; Q.coa_tention += Q.blpm_coa - 65;}
+
+if(Q.sapd_r_coa > 0 && Q.kpm_coa <= 65)
+{Q.failed = 1; Q.coa_tention += Q.kpm_coa - 65;}
+
+if(Q.vsp_r_coa > 0 && (Q.spm_coa + Q.fvp_coa) <= 130)
+{Q.failed = 1; Q.coa_tention += (Q.spm_coa + Q.fvp_coa) - 130;}
+
+if(Q.asum_r_coa > 0 && (Q.spm_coa + Q.kpm_coa) <= 130)
+{Q.failed = 1; Q.coa_tention += (Q.spm_coa + Q.kpm_coa) - 130;}
+
+if(Q.spm_r_coa > 0 && Q.spm_coa <= 65)
+{Q.failed = 1; Q.coa_tention += Q.spm_coa - 65;}
+
+if(Q.ddp_r_coa > 0 && Q.fvp_coa <= 65)
+{
+Q.failed = 1; Q.coa_tention += Q.fvp_coa - 65;
+Q.liberal_coa += 1;
+}
+
+if(Q.ddp_r_coa > 0 && Q.liberal_reconciliation < 8)
+{Q.failed = 1; Q.coa_tention += Q.liberal_reconciliation;}
+
+if(Q.gdsu_r_coa > 0 && Q.gdsu_coa <= 65)
+{
+Q.failed = 1; Q.coa_tention += Q.gdsu_coa - 65;
+Q.liberal_coa += 1;
+}
+
+if(Q.gdsu_r_coa > 0 && Q.liberal_reconciliation < 12)
+{Q.failed = 1; Q.coa_tention += Q.liberal_reconciliation;}
+
+if(Q.ppu_r_coa > 0 && Q.ppu_coa <= 65)
+{Q.failed = 1; Q.coa_tention += Q.ppu_coa - 65;}
+
+if(Q.sapd_r_coa > 0 && Q.ldp_r_coa > 0)
+{Q.failed = 1; Q.coa_tention += 100;}
+
+
+!}
+go-to: coa_decisions
+
+@coa_decisions
+
+Our coalition talks are ongoing. Our coalition partners might demand some concessions from us.
+
+[? if liberal_allience > 0 and (z_r_coa > 0 or ldp_r_coa > 0 or ddp_r_coa > 0): As this is our first time entering the national government with the Liberals, the talks will be hard.?]
+[? if sapd_r_coa > 0 and ldp_r_coa > 0: KPM and LDP will never cooperate! ?]
+[? if liberal_reconciliation <= 14 and (z_r_coa > 0 or ldp_r_coa > 0): Liberals do not trust us enough to give us the Economic Ministries?]
+
+Coalition Tentions: [? if coa_tention < 10: Low ?][? if coa_tention < 20 and coa_tention >= 10: Medium ?][? if coa_tention >= 20: High ?]
+
+Coalition Demands [? if liberal_coa >= 0: Liberals demand concessions. (We must take some concrete demands.)?][? if socialist_coa > 0: Socialists demand concessions. ?]
+
+
+-@give_up_chancelor: Give up the position of Chancellorship.
+-@give_up_chancelor_2: Return our proposition of Chancellorship.
+
+-@give_up_eco: Fully give up on economic ministries.
+-@give_up_eco_2: Give up our Promice of economic ministries.
+
+-@promice_nationalisation: Promice no Nationalisations.
+-@promice_nationalisation_2: Give up our Promice of no Nationalisations.
+
+-@promice_traditions: Promice no interfernce in traditional culture and give up the cultural ministry.
+-@promice_traditions_2: Give up our Promice of no interfernce in traditional culture.
+
+-@promice_culture: Promice no interfernce in Church position.
+-@promice_culture_2: Give up our Promice of no interfernce in Church position.
+
+-@promice_land: Promice no Radical Land Reform.
+-@promice_land_2: Give up our Promice of no Radical Land Reform.
+
+-@promice_budget: Promice maintaing a Budget Surplus.
+-@promice_budget_2: Give up our Promice of maintaing a Budget Surplus.
+
+-@promice_internationale: Promice no Support for the International Left and Continue Liberal Foreign Policy.
+-@promice_internationale_2: Give up our Promice of no Support for the Foreign Policy.
+
+-@promice_army: Promice no Interference in the Army and Internal Police.
+-@promice_army_2: Give up our Promice of no Interference in the Army and Internal Police.
+
+-@promice_paramilitaries: Promice no involvment of Leftist Paramitaries and Protection for <span style="color: #bdc56c;">**DFVB**</span>.
+-@promice_paramilitaries_2: Give up our Promice of no involvment of Leftist Paramitaries and Protection for <span style="color: #bdc56c;">**DFVB**</span>.
+
+-@concede: Overall give up many of our minsterial positions. 
+-@break_kpm: We offer to break with <span style="color: #940000;">KPM</span>, to apease the Liberals.
+-@bribe: We can try to use our funds to smoothen the negotiations.
+-@return_1: We must return to the drawing board.
+-@sucess: Our negotiations were sucessful and we can now move on to creating our Government.
+
+@break_kpm
+view-if: kpm_ally == 1; 
+subtitle: This will Mean the betrayl of our ideas and end of Socialist Allience
+on-arrival: kpm_ally = 0; coa_tention -= 15; liberal_coa -= 1;
+go-to: coa_decisions
+
+break_kpm
+
+@concede
+on-arrival: reformist_dissent += 4; spd_leverge -= 5; center_dissent += 5; coa_tention -= 8; left_dissent += 8;
+go-to: coa_decisions
+
+concoede
+
+@bribe
+choose-if: resources >= 2; 
+unavailable-subtitle: Bribery is Expensive...
+subtitle: Some money always can smothen the negotiations. 
+on-arrival: coa_tention -= 5; state_corruption += 1; resources -= 2;
+go-to: coa_decisions
+
+Bribe
+
+@give_up_chancelor
+view-if: give_up_chancelor == 0
+on-arrival: give_up_chancelor = 1; coa_tention -= 5; liberal_coa -= 1;
+subtitle: We can give up on the position of Chancelor to boost our further negotiations.
+go-to: coa_decisions
+
+give_up_chancelor
+
+@give_up_chancelor_2
+view-if: give_up_chancelor == 1
+on-arrival: give_up_chancelor = 0; coa_tention += 5; liberal_coa += 1;
+go-to: coa_decisions
+
+give_up_chancelor
+
+@give_up_eco
+view-if: give_up_eco == 0 and promice_nationalisation == 0
+subtitle: We can fully give up on the ministries of Economy and Finance to boost our further negotiations. [? if liberal_reconciliation <= 14 and (z_r_coa > 0 or ldp_r_coa > 0): Liberals insist that we do not touch the economic minstries and giving up on them might be easier, but we can try to fight for them.?]
+on-arrival: give_up_eco = 1; coa_tention -= 10; liberal_coa -= 1; coa_tention += 5 if liberal_reconciliation <= 14
+go-to: coa_decisions
+
+give_up_eco
+
+@give_up_eco_2
+view-if: give_up_eco == 1
+on-arrival: give_up_eco = 0; coa_tention += 10; liberal_coa += 1; coa_tention -= 5 if liberal_reconciliation <= 14
+go-to: coa_decisions
+
+give_up_eco
+
+@promice_nationalisation
+view-if: promice_nationalisation == 0 and give_up_eco == 0
+subtitle: We can promice to not puruse nationalisation plans, yet we can use other economic ways to push our agenda.
+on-arrival: promice_nationalisation = 1; coa_tention -= 5; liberal_coa -= 1;
+go-to: coa_decisions
+
+promice_nationalisation
+
+@promice_nationalisation_2
+view-if: promice_nationalisation == 1
+on-arrival: promice_nationalisation = 1; coa_tention -= 5; liberal_coa -= 1; 
+go-to: coa_decisions
+
+promice_nationalisation
+
+@promice_culture
+view-if: gdsu_r_coa > 0 and promice_culture == 0;
+subtitle: This will certanly apease the <span style="color: #48ba48;">GDSU</span>.
+on-arrival: promice_culture = 1; coa_tention -= 8; liberal_coa -= 1;
+go-to: coa_decisions
+
+promice_culture
+
+@promice_culture_2
+view-if: gdsu_r_coa > 0 and promice_culture == 1
+on-arrival: promice_culture = 1; coa_tention += 8; liberal_coa += 1;
+go-to: coa_decisions
+
+promice_culture
+
+@promice_traditions
+view-if: (gdsu_r_coa > 0 or ldp_r_coa > 0) and promice_traditions == 0;
+subtitle: This will certanly apease the <span style="color: #48ba48;">GDSU</span>.
+on-arrival: promice_traditions = 1; coa_tention -= 8; liberal_coa -= 1;
+go-to: coa_decisions
+
+promice_culture
+
+@promice_traditions_2
+view-if: promice_traditions == 1
+on-arrival: promice_traditions = 0; coa_tention += 8; liberal_coa += 1;
+go-to: coa_decisions
+
+promice_culture
+
+@promice_land
+view-if: promice_land == 0;
+subtitle: We can give up our plans of a radical land reform. (this will enrage agrarians)
+on-arrival: promice_land = 1; coa_tention -= 8; liberal_coa -= 1;
+go-to: coa_decisions
+
+promice_land
+
+@promice_land_2
+view-if: promice_land == 1;
+on-arrival: promice_land = 0; coa_tention += 8; liberal_coa += 1;
+go-to: coa_decisions
+
+promice_land
+
+@promice_budget
+view-if: promice_budget == 0;
+subtitle: This will restict us in our spending plans.
+on-arrival: promice_budget = 1; coa_tention -= 8; liberal_coa -= 1;
+go-to: coa_decisions
+
+promice_budget
+
+@promice_budget_2
+view-if: promice_budget == 1;
+on-arrival: promice_budget = 0; coa_tention += 8; liberal_coa += 1;
+go-to: coa_decisions
+
+promice_budget
+
+@promice_internationale
+view-if: promice_internationale == 0;
+subtitle: We can give up our foreign policy. (this will be our break with the Internationale)
+on-arrival: promice_internationale = 1; coa_tention -= 5; liberal_coa -= 1;
+go-to: coa_decisions
+
+promice_internationale
+
+@promice_internationale_2
+view-if: promice_internationale == 0;
+on-arrival: promice_internationale = 0; coa_tention -= 5; liberal_coa += 1;
+go-to: coa_decisions
+
+promice_internationale
+
+@promice_army
+view-if: promice_army == 0;
+subtitle: We can promice to not interfer with the state forces and army affairs.
+on-arrival: promice_army = 1; coa_tention -= 8; liberal_coa -= 1;
+go-to: coa_decisions
+
+promice_army
+
+@promice_army_2
+view-if: promice_army == 1;
+on-arrival: promice_army = 0; coa_tention += 8; liberal_coa += 1;
+go-to: coa_decisions
+
+promice_army
+
+
+@promice_paramilitaries
+view-if: promice_paramilitaries == 0;
+subtitle: We can promice to protect Liberal Paramiltary 
+on-arrival: promice_paramilitaries = 1; coa_tention -= 5; liberal_coa -= 1;
+go-to: coa_decisions
+
+promice_paramilitaries
+
+
+@promice_paramilitaries_2
+view-if: promice_paramilitaries == 1;
+on-arrival: promice_paramilitaries = 0; coa_tention += 5; liberal_coa -= 1;
+go-to: coa_decisions
+
+promice_paramilitaries
+
+
+@return_1
+on-arrival: {!
+Q.kpm_coa = (Q.kpm_modifier*Q.sapd_relation);
+Q.spm_coa = (Q.spm_modifier*Q.spm_relation);
+Q.fvp_coa = (Q.fvp_modifier*Q.ddp_relation);
+Q.gdsu_coa = (Q.gdsu_modifier*Q.z_relation);
+Q.ppu_coa = (Q.ppu_relation);
+Q.blpm_coa = (Q.fvp_modifier*Q.ldp_modifier*Q.dvp_relation);
+Q.ldp_coa = (Q.ldp_modifier*Q.dvp_relation);
+Q.other_coa = (Q.fvp_modifier*Q.ldp_modifier*Q.gdsu_modifier*50);
+
+Q.give_up_chancelor = 0;
+Q.give_up_eco = 0;
+Q.promice_nationalisation = 0;
+Q.promice_culture = 0;
+Q.promice_land = 0;
+Q.promice_budget = 0;
+Q.promice_internationale = 0;
+Q.promice_army = 0;
+Q.promice_paramilitaries = 0;
+Q.promice_traditions = 0;
+
+if (Q.spm_ally) {
+    Q.spm_coa += 20;
+    }
+if (Q.kpm_ally) {
+    Q.kpm_coa += 20;
+    }
+if (Q.ppu_ally) {
+    Q.ppu_coa += 20;
+    }
+if (Q.fvp_ally) {
+    Q.fvp_coa += 20;
+    }
+
+if (Q.sapd_formed == 0) {
+    Q.fvp_coa -= 10;
+    }
+if (Q.sapd_formed == 0) {
+    Q.gdsu_coa -= 20;
+    }
+if (Q.sapd_formed == 0) {
+    Q.blpm_coa -= 20;
+    }
+if (Q.sapd_formed == 0) {
+    Q.ldp_coa -= 30;
+    }
+
+if (Q.party_policy_fed == 2) {
+    Q.ppu_coa += 10;
+    }
+if (Q.party_policy_fed == 2) {
+    Q.other_coa += 10;
+    }
+if (Q.party_policy_fed == 0) {
+    Q.ppu_coa -= 10;
+    }
+
+Q.kpm_coa += Q.party_policy_main*2;
+Q.spm_coa -= Q.party_policy_main;
+
+Q.spd_r_coa = 0;
+Q.asum_r_coa = 0;
+Q.spm_r_coa = 0;
+Q.sapd_r_coa = 0;
+Q.ddp_r_coa = 0;
+Q.ppu_r_coa = 0;
+Q.vsp_r_coa = 0;
+Q.z_r_coa = 0;
+Q.dvp_r_coa = 0;
+Q.dnvp_r_coa = 0;
+Q.nsdap_r_coa = 0;
+Q.other_r_coa = 0;
+Q.gnvp_r_coa = 0;
+Q.blpm_r_coa = 0;
+
+Q.liberal_coa = 0;
+Q.socialist_coa = 0;
+
+Q.coa_tention = 0;
+
+Q.failed = 0;
+
+Q.custom_coalition_r = Q.spd_r;
+!}
+go-to: coalition_menu
+
+@sucess
+choose-if: coa_tention <= 0 and liberal_coa <= 0
+go-to: chancellor
+ 
 
 @cent_right
 view-if: center_right_coalition >= 45 
@@ -825,9 +1472,9 @@ The negotiations stall and the Liberals and the Right are too confliced to make 
 
 
 @right
-view-if: liberal_coalition_mer >= 45
+view-if: liberal_coalition_r >= 45
 subtitle: <span style="color: #caa58b;">[+ dvp_name +]</span> + <span style="color: #1b7035;">LTP</span> + <span style="color: #8c1a16;">MTU</span> + others + <span style="color: #3F7BC1;">MNVP</span> [? if gnvp_formed = 1 : + <span style="color: #774ae2;">GNVP</span> ?] ([+ right_coalition +]%)
-choose-if: liberal_coalition_mer >= 50 and liberal_right >= 40
+choose-if: liberal_coalition_r >= 50 and liberal_right >= 40
 unavailable-subtitle: [? if liberal_right <= 40: Liberals are too conflicted to form a coherent goverment ?]
 on-arrival: {! 
 
@@ -1070,16 +1717,16 @@ Q.pro_republic -= 2;
 # OPPOSITION COALITIONS - LIB
 
 @lib
-view-if: liberal_coalition_mer >= 45 
+view-if: liberal_coalition_r >= 45 
 subtitle: <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span> + <span style="color: #4a9fde;">PPU</span> + [? if blpm_formed = 1 : + <span style="color: #00e8ff;">BLPM</span> ?] <span style="color: #caa58b;">[+ dvp_name +]</span> ([+ liberal_coalition +]%)
-choose-if: liberal_coalition_mer >= 50 and liberal_unity >= 40
+choose-if: liberal_coalition_r >= 50 and liberal_unity >= 40
 unavailable-subtitle: [? if liberal_unity <= 40: Liberals are too conflicted to form a coherent goverment ?]
 go-to: liberal_succed if (liberal_allience - fvp_ideology - ldp_ideology + liberal_unity/10 - 1) <= 0; liberal_failed if (liberal_allience - fvp_ideology - ldp_ideology + 2) > 0
 
 @lib_whide
-view-if: liberal_coalition_mer >= 45
+view-if: liberal_coalition_r >= 45
 subtitle: <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span> + <span style="color: #4a9fde;">PPU</span> + <span style="color: #caa58b;">[+ dvp_name +]</span> + [? if blpm_formed = 1 : + <span style="color: #00e8ff;">BLPM</span> ?]<span style="color: #1b7035;">LTP</span> + others ([+ wide_liberal_coalition +]%)
-choose-if: liberal_coalition_mer >= 50 and liberal_unity >= 40
+choose-if: liberal_coalition_r >= 50 and liberal_unity >= 40
 unavailable-subtitle: [? if liberal_unity <= 40: Liberals are too conflicted to form a coherent goverment ?]
 go-to: liberal_succed if (liberal_allience - fvp_ideology - ldp_ideology + liberal_unity/10 - 2) <= 0; liberal_failed if (liberal_allience - fvp_ideology - ldp_ideology + 2) > 0
 
@@ -1489,22 +2136,137 @@ The negotiations stall and the Liberals are too confliced to make a coherent gov
 
 -@coalition_menu: Return to the coalition drawing board...
 
+@chancellor
+
+Now that we have our coalition talks in order we have to decide on chancellor.
+[? if give_up_chancelor == 1 : Now that we have already gave up the position, we have little to no influence on this. ?]
+
+-@serindor: Wilhelm Serindorf will make a good choise for the chancellor as the represnataive of the Left Wing.
+-@serindorf_kpm: Wilhelm Serindorf of the KPM will make a good choise for the chancellor.
+-@liber: Hans Lieber as a centrist could be a compitent chancellor.
+-@adler: Henrich Adler of the reformist will be a good choise.
+-@adler_spm: Henrich Adler of the SPM will be a good choise.
+-@diech: Fredrich Diech from the FVP will be the next chancellor.
+-@level_spd: Johan Level of the FVP could be a good choise.
+-@maller_spd: Gustav Maller of the GDSU will be the compromise chancellor.
+
+@serindor
+view-if: sapd_formed == 0;
+choose-if: give_up_chancelor == 0 and gdsu_r_coa == 0 and ldp_r_coa == 0
+on-arrival: chancellor = "Wilhelm Serindorf"; chancellor_party = 3; left_strength += 6; socialism += 1; reformist_dissent += 5; left_dissent -= 6; revolutionaries_dissent -= 8; spd_leverge -= 5 if ddp_r_coa == 1;
+go-to: ministries
+
+
+@serindorf_kpm
+view-if: sapd_formed == 1 and kpd_banned == 0 and sapd_r_coa == 1;
+choose-if: give_up_chancelor == 0 and gdsu_r_coa == 0 and ldp_r_coa == 0;
+on-arrival: chancellor = "Wilhelm Serindorf"; chancellor_party = 1; left_strength += 6; socialism += 1; reformist_dissent += 5; left_dissent -= 6; workers_sapd += 2; kpd_relation += 5; spd_leverge -= 5 if ddp_r_coa == 1;
+go-to: ministries
+
+@liber
+choose-if: give_up_chancelor == 0 and ldp_r_coa == 0
+on-arrival: chancellor = "Hans Lieber"; chancellor_party = 3; spd_leverge -= 5 if (gdsu_r_coa == 0 and ldp_r_coa == 0); center_dissent -= 5; reformist_dissent -= 4; center_strength += 5;
+go-to: ministries
+
+@adler
+view-if: spm_formed == 0;
+choose-if: give_up_chancelor == 0 and gdsu_r_coa == 0 and ldp_r_coa == 0
+on-arrival: chancellor = "Henrich Adler"; chancellor_party = 3; reformist_strength += 3; reformist_dissent -= 4; revolutionaries_dissent += 3; left_dissent += 2;
+go-to: ministries
+
+@adler_spm
+view-if: spm_formed == 1 and spm_r_coa;
+choose-if: ddp_r_coa == 1;
+on-arrival: chancellor = "Henrich Adler"; chancellor_party = 4; workers_spm += 1;
+go-to: ministries
+
+@diech
+view-if: ddp_r_coa == 1;
+choose-if: sapd_r_coa == 1 or fvp_path == 1
+on-arrival: chancellor = "Fredrich Diech"; chancellor_party = 5; new_middle_ddp += 1; spd_leverge += 5 if give_up_chancelor == 0; ddp_relation += 5 if give_up_chancelor == 0; revolutionaries_dissent += 4; left_dissent += 2;
+go-to: ministries
+
+@level_spd
+view-if: ddp_r_coa == 1;
+on-arrival: chancellor = "Johan Level"; chancellor_party = 5; new_middle_ddp += 1; spd_leverge += 5 if give_up_chancelor == 0; ddp_relation += 5 if give_up_chancelor == 0; revolutionaries_dissent += 5; left_dissent += 3;
+go-to: ministries
+
+@maller_spd
+view-if: spm_formed == 1;
+choose-if: sapd_r_coa == 0 or z_r >= 20;
+on-arrival: chancellor = "Gustav Maller"; chancellor_party = 6; workers_z += 1; spd_leverge += 5 if give_up_chancelor == 0; z_relation += 5 if give_up_chancelor == 0; revolutionaries_dissent += 6; left_dissent += 4;
+go-to: ministries
+
 
 @ministries
+on-arrival: {!
 
-We can pick from any number of ministries. Controlling a ministry allows us to directly effect policy in that area. [? if in_left_front : Any ministry that we do not take will be given to the KPD. ?] [? if in_left_front and reichswehr_minister_party == "KPD" : If the KPD controls the Reichswehr Ministry, the army will most likely revolt. ?]
+    Q.coalition_relation = 0;
+    Q.coalition_modifier = 1;
+    Q.coalition_count = 0;
+    Q.coalition_tention = 0;
+
+    if(Q.sapd_r_coa == 1)
+    {
+        Q.coalition_relation += Q.kpd_relation;
+        Q.coalition_modifier = Q.coalition_modifier*Q.kpm_modifier;
+        Q.coalition_count += 1;
+    }
+
+    if(Q.spm_r_coa == 1)
+    {
+        Q.coalition_relation += Q.spm_relation;
+        Q.coalition_modifier = Q.coalition_modifier*Q.spm_modifier;
+        Q.coalition_count += 1;
+    }
+
+    if(Q.ddp_r_coa == 1)
+    {
+        Q.coalition_relation += Q.ddp_relation;
+        Q.coalition_modifier = Q.coalition_modifier*Q.fvp_modifier;
+        Q.coalition_count += 1;
+    }
+
+    if(Q.z_r_coa == 1)
+    {
+        Q.coalition_relation += Q.z_relation;
+        Q.coalition_modifier = Q.coalition_modifier*Q.gdsu_modifier;
+        Q.coalition_count += 1;
+    }
+
+    if(Q.dvp_r_coa == 1)
+    {
+        Q.coalition_relation += Q.dvp_relation;
+        Q.coalition_modifier = Q.coalition_modifier*Q.ldp_modifier;
+        Q.coalition_count += 1;
+    }
+
+    Q.coa_modifier = (Q.coalition_relation)/(Q.coalition_modifier*Q.coalition_count*65)
+
+    if(Q.spd_r >= 50)
+    {
+        Q.spd_leverge = 100;
+    }
+
+    Q.spd_leverge += 20;
+
+    Q.spd_leverge += Q.spd_r*(1/Q.coalition_modifier);
+!}
+
+We can pick from any number of ministries. Controlling a ministry allows us to directly effect policy in that area.
 
 - #mins_1928
 - #drop_mins_1928
+- @no_more: We can end the coalition talks and finaly get governing. 
 
 @labor
 title: Labor Ministry
 subtitle: They controll the labour policy and disputes on the Federal Level. 
 unavailable-subtitle: We do not have enough leverage.
 tags: mins_1928
-choose-if: leverage >= 10
+choose-if: spd_leverge >= 8
 view-if: labor_minister_party != 3
-on-arrival: leverage -= 10; labor_minister_party = 3; labor_minister = "Wissell"
+on-arrival: spd_leverge -= 10; labor_minister_party = 3; labor_minister = "Wissell"
 go-to: ministries
 
 Rudolf Wissell of the SPD has been appointed labor minister.
@@ -1514,9 +2276,9 @@ title: Interior Ministry
 subtitle: The Interior Ministry controls domestic security. 
 unavailable-subtitle: We do not have enough leverage.
 tags: mins_1928
-choose-if: leverage >= 10
+choose-if: spd_leverge >= 10
 view-if: interior_minister_party != 3
-on-arrival: leverage -= 10; interior_minister_party = 3; interior_minister = "Severing"
+on-arrival: spd_leverge -= 10; interior_minister_party = 3; interior_minister = "Severing"
 go-to: ministries
 
 Carl Severing of the SPD has been appointed Interior Minister.
@@ -1524,11 +2286,11 @@ Carl Severing of the SPD has been appointed Interior Minister.
 @finance
 title: Finance Ministry
 subtitle: The Finance Ministry controls the government budget and taxes.
-unavailable-subtitle: We do not have enough leverage.
+unavailable-subtitle: [? if spd_leverge < 15 : We do not have enough leverage. ?][? if give_up_eco == 1 : We promiced to give up economic minitries. ?]
 tags: mins_1928
-choose-if: leverage >= 10 
+choose-if: spd_leverge >= 15 and give_up_eco == 0
 view-if: finance_minister_party != 3
-on-arrival: leverage -= 10; finance_minister_party = 3; finance_minister = "Hilferding"
+on-arrival: spd_leverge -= 15; finance_minister_party = 3; finance_minister = "Hilferding"
 go-to: ministries
 
 Rudolf Hilferding of the SPD has been appointed Finance Minister.
@@ -1536,11 +2298,11 @@ Rudolf Hilferding of the SPD has been appointed Finance Minister.
 @economic
 title: Economic Ministry
 subtitle: The Economic Ministry controls broader economic policy.
-unavailable-subtitle: We do not have enough leverage.
+unavailable-subtitle: [? if spd_leverge < 15 : We do not have enough leverage. ?][? if give_up_eco == 1 : We promiced to give up economic minitries. ?]
 tags: mins_1928
-choose-if: leverage >= 10 
+choose-if: spd_leverge >= 15 and give_up_eco == 0
 view-if: economic_minister_party != 3
-on-arrival: leverage -= 10; economic_minister_party = 3; economic_minister = "Schmidt"
+on-arrival: spd_leverge -= 15; economic_minister_party = 3; economic_minister = "Schmidt"
 go-to: ministries
 
 Robert Schmidt of the SPD has been appointed Economic Minister.
@@ -1550,9 +2312,9 @@ title: Justice Ministry
 subtitle: The Justice Ministry controls the courts.
 unavailable-subtitle: We do not have enough leverage.
 tags: mins_1928
-choose-if: leverage >= 10 
+choose-if: spd_leverge >= 12 
 view-if: justice_minister_party != 3
-on-arrival: leverage -= 10; justice_minister_party = 3; justice_minister = "Radbruch"
+on-arrival: spd_leverge -= 12; justice_minister_party = 3; justice_minister = "Radbruch"
 go-to: ministries
 
 Gustav Radbruch of the SPD has been appointed Justice Minister.
@@ -1560,11 +2322,11 @@ Gustav Radbruch of the SPD has been appointed Justice Minister.
 @culture
 title: Justice Ministry
 subtitle: The Culture Ministry controls the cultural institutions and policy.
-unavailable-subtitle: We do not have enough leverage.
+unavailable-subtitle: [? if spd_leverge < 10 : We do not have enough leverage. ?][? if promice_traditions == 1 : We promiced to give up economic minitries. ?]
 tags: mins_1928
-choose-if: leverage >= 10 
+choose-if: spd_leverge >= 10 and promice_traditions == 0
 view-if: culture_minister != 3
-on-arrival: leverage -= 10; culture_minister_party = 3; justice_minister = "Radbruch"
+on-arrival: spd_leverge -= 10; culture_minister_party = 3; justice_minister = "Radbruch"
 go-to: ministries
 
 Gustav Radbruch of the SPD has been appointed Justice Minister.
@@ -1574,9 +2336,9 @@ title: Foreign Ministry
 subtitle: They facitate the foreign relations of the Federation.
 unavailable-subtitle: We do not have enough leverage.
 tags: mins_1928
-choose-if: leverage >= 10 
+choose-if: spd_leverge >= 12 
 view-if: foreign_minister_party != 3
-on-arrival: leverage -= 10; foreign_minister_party = 3; foreign_minister = "Breitscheid"
+on-arrival: spd_leverge -= 12; foreign_minister_party = 3; foreign_minister = "Breitscheid"
 go-to: ministries
 
 Rudolf Breitscheid of the SPD has been appointed Foreign Minister.
@@ -1586,9 +2348,9 @@ Rudolf Breitscheid of the SPD has been appointed Foreign Minister.
 title: Agricultural Ministry
 subtitle: The Mininistry oversees the rural sector of the economy. 
 unavailable-subtitle: We do not have enough leverage.
-choose-if: leverage >= 10 
+choose-if: spd_leverge >= 10 
 view-if: agriculture_minister_party != 3
-on-arrival: leverage -= 10; agriculture_minister_party = 3; agriculture_minister = "Baade"
+on-arrival: spd_leverge -= 10; agriculture_minister_party = 3; agriculture_minister = "Baade"
 go-to: ministries
 tags: mins_1928
 
@@ -1598,9 +2360,9 @@ Fritz Baade of the SPD has been appointed Agriculture Minister.
 title: Education Ministry
 subtitle: The Ministry is responisible for the control of the national education system. 
 unavailable-subtitle: We do not have enough leverage.
-choose-if: leverage >= 10 
+choose-if: spd_leverge >= 10 
 view-if: education_minister_party != 3
-on-arrival: leverage -= 10; education_minister_party = 3; education_minister = "Baade"
+on-arrival: spd_leverge -= 10; education_minister_party = 3; education_minister = "Baade"
 go-to: ministries
 tags: mins_1928
 
@@ -1610,9 +2372,9 @@ Fritz Baade of the SPD has been appointed Agriculture Minister.
 title: Minority Affairs Ministry 
 subtitle: The Ministry is responisible for preserving Minority rights throughout the Federation and is usually in the hands of the PPU
 unavailable-subtitle: We do not have enough leverage.
-choose-if: leverage >= 10 
+choose-if: spd_leverge >= 10 
 view-if: minority_minister_party != 3
-on-arrival: leverage -= 10; minority_minister_party = 3; minority_minister = "Baade"
+on-arrival: spd_leverge -= 10; minority_minister_party = 3; minority_minister = "Baade"
 go-to: ministries
 tags: mins_1928
 
@@ -1621,97 +2383,545 @@ Fritz Baade of the SPD has been appointed Agriculture Minister.
 @reichswehr
 title: Reichswehr Ministry
 subtitle: The Ministry responsible for the armed forces is not typically our domain; The army is usually in the Independent-Liberal.
-unavailable-subtitle: We do not have enough leverage.
+unavailable-subtitle: [? if spd_leverge < 20 : We do not have enough leverage. ?][? if promice_army == 1 : We promiced to give up economic minitries. ?]
 tags: mins_1928
-choose-if: leverage >= 15 
+choose-if: spd_leverge >= 20 and promice_army == 0
 view-if: reichswehr_minister_party != 3
-on-arrival: leverage -= 15; reichswehr_minister_party = 3; reichswehr_minister = "Leber"
+on-arrival: spd_leverge -= 20; reichswehr_minister_party = 3; reichswehr_minister = "Leber"
 go-to: ministries
 
 Julius Leber of the SPD has been appointed Reichswehr Minister.
 
 
-
-@no_more
-title: No more ministries.
-subtitle: [? if leverage >= 10 : We still have some more leverage to gain ministries. ?][? if leverage < 10 : We do not have much leverage left. ?]
-tags: mins_1928
-
-This coalition arrangement is tolerable to all.
-
 @drop_labor
 title: Drop the Labor Ministry.
 view-if: labor_minister_party = 3
-on-arrival: labor_minister_party = 6; labor_minister = "Stegerwald"; leverage += 10;
+on-arrival: spd_leverge += 8;
 tags: drop_mins_1928
 go-to: ministries
 
 @drop_interior
 title: Drop the Interior Ministry.
 view-if: interior_minister_party = 3
-on-arrival: interior_minister_party = 6; interior_minister = "Wirth"; leverage += 10;
+on-arrival: spd_leverge += 10;
 tags: drop_mins_1928
 go-to: ministries
 
 @drop_finance
 title: Drop the Finance Ministry.
 view-if: finance_minister_party = 3
-on-arrival: finance_minister_party = 5; finance_minister = "Moldenhauer"; leverage += 10; finance_minister_party = "Z" if in_weimar_coalition or in_popular_front; finance_minister = "Köhler" if in_weimar_coalition or in_popular_front
+on-arrival: spd_leverge += 15;
 tags: drop_mins_1928
 go-to: ministries
 
 @drop_economic
 title: Drop the Economic Ministry.
 view-if: economic_minister_party = 3
-on-arrival: economic_minister_party = 9; economic_minister = "Curtius"; leverage += 10; economic_minister_party = ddp_name if in_weimar_coalition or in_popular_front; economic_minister = "Dietrich" if in_weimar_coalition or in_popular_front;
+on-arrival: spd_leverge += 15;
 tags: drop_mins_1928
 go-to: ministries
 
 @drop_justice
 title: Drop the Justice Ministry.
 view-if: justice_minister_party = 3
-on-arrival: justice_minister_party = 9; justice_minister = "Koch-Weser"; leverage += 10;
+on-arrival: spd_leverge += 12;
 tags: drop_mins_1928
 go-to: ministries
 
 @drop_culture
 title: Drop the Culture Ministry.
 view-if: culture_minister_party = 3
-on-arrival: culture_minister_party = 6; justice_minister = "Koch-Weser"; leverage += 10;
+on-arrival: spd_leverge += 10;
 tags: drop_mins_1928
 go-to: ministries
 
 @drop_foreign
 title: Drop the Foreign Ministry.
 view-if: foreign_minister_party = 3
-on-arrival: foreign_minister_party = 9; foreign_minister = "Stresemann"; foreign_minister = "Curtius" if streseman_dead; leverage += 10; foreign_minister_party = "Z" if in_weimar_coalition or in_popular_front; foreign_minister = "Wirth" if in_weimar_coalition or in_popular_front;
+on-arrival: spd_leverge += 12;
 tags: drop_mins_1928
 go-to: ministries
 
 @drop_agriculture
 title: Drop the Agriculture Ministry.
 view-if: agriculture_minister_party = 3
-on-arrival: agriculture_minister_party = 6; agriculture_minister = "Dietrich"; leverage += 10; agriculture_minister_party = "Z" if in_weimar_coalition; agriculture_minister = "Hermes" if in_weimar_coalition
+on-arrival: spd_leverge += 10;
 tags: drop_mins_1928
 go-to: ministries
 
 @drop_education
 title: Drop the Education Ministry.
 view-if: education_minister_party = 3
-on-arrival: education_minister_party = 5; education_minister = "Dietrich"; leverage += 10; agriculture_minister_party = "Z" if in_weimar_coalition; agriculture_minister = "Hermes" if in_weimar_coalition
+on-arrival: spd_leverge += 10;
 tags: drop_mins_1928
 go-to: ministries
 
 @drop_minority
 title: Drop the Minority Ministry.
 view-if: minority_minister_party = 3
-on-arrival: minority_minister_party = 8; minority_minister = "Dietrich"; leverage += 10; agriculture_minister_party = "Z" if in_weimar_coalition; agriculture_minister = "Hermes" if in_weimar_coalition
+on-arrival: spd_leverge += 10;
 tags: drop_mins_1928
 go-to: ministries
 
 @drop_reichswehr
 title: Drop the Reichswehr Ministry.
 view-if: reichswehr_minister_party = 3
-on-arrival: reichswehr_minister_party = 10; reichswehr_minister = "Groener"; leverage += 15;
+on-arrival: spd_leverge += 20;
 tags: drop_mins_1928
 go-to: ministries
+
+@no_more
+subtitle: [? if spd_leverge >= 10 : We still have some more leverage to gain ministries. ?][? if spd_leverge < 10 : We do not have much leverage left. ?]
+on-arrival: {!
+
+    if(reichswehr_minister_party != 3)
+    {
+        Q.reichswehr_minister_party = 10;
+        Q.reichswehr_minister = "WIP_I";
+
+        if(Q.blpm_formed == 1 && Q.blpm_r_coa == 1)
+        {
+            Q.reichswehr_minister_party = 7;
+            Q.reichswehr_minister = "WIP_BLPM";
+        }
+
+        if(Q.dvp_r_coa == 1)
+        {
+            Q.reichswehr_minister_party = 9;
+            Q.reichswehr_minister = "WIP_LDP";
+        }
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.reichswehr_minister_party = 5;
+            Q.reichswehr_minister = "WIP_FVP";
+        }
+
+        if(Q.spm_formed == 1 && Q.spm_r_coa == 1)
+        {
+            Q.reichswehr_minister_party = 6;
+            Q.reichswehr_minister = "WIP_SPM";
+        }
+
+        if(Q.z_r_coa == 1)
+        {
+            Q.reichswehr_minister_party = 6;
+            Q.reichswehr_minister = "WIP_GDSU";
+        }
+    }
+
+    if(Q.minority_minister_party != 3)
+    {
+        Q.minority_minister_party = 10;
+        Q.minority_minister = "WIP_I";
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.reichswehr_minister_party = 5;
+            Q.minority_minister = "WIP_FVP";
+        }
+
+        if(Q.spm_formed == 1 && Q.spm_r_coa == 1)
+        {
+            Q.minority_minister_party = 4;
+            Q.minority_minister = "WIP_SPM";
+        }
+
+        if(Q.ppu_r_coa == 1)
+        {
+            Q.reichswehr_minister_party = 8;
+            Q.minority_minister = "WIP_PPU";
+        }
+    }
+
+    if(Q.education_minister_party != 3)
+    {
+        Q.education_minister_party = 10;
+        Q.education_minister = "WIP_I";
+
+        if(Q.sapd_formed == 1 && Q.sapd_r_coa == 1)
+        {
+            Q.education_minister_party = 1;
+            Q.education_minister = "WIP_KPM";
+        }
+
+        if(Q.blpm_formed == 1 && Q.blpm_r_coa == 1)
+        {
+            Q.education_minister_party = 7;
+            Q.education_minister = "WIP_BLPM";
+        }
+
+        if(Q.dvp_r_coa == 1)
+        {
+            Q.education_minister_party = 9;
+            Q.education_minister = "WIP_LDP";
+        }
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.education_minister_party = 5;
+            Q.education_minister = "WIP_FVP";
+        }
+
+        if(Q.spm_formed == 1 && Q.spm_r_coa == 1)
+        {
+            Q.education_minister_party = 4;
+            Q.education_minister = "WIP_SPM";
+        }
+        
+        if(Q.z_r_coa == 1)
+        {
+            Q.education_minister_party = 8;
+            Q.education_minister = "WIP_GDSU";
+        }
+    }
+
+    if(Q.agriculture_minister_party != 3)
+    {
+        Q.agriculture_minister_party = 10;
+        Q.agriculture_minister = "WIP_I";
+
+        if(Q.sapd_formed == 1 && Q.sapd_r_coa == 1)
+        {
+            Q.agriculture_minister_party = 1;
+            Q.agriculture_minister = "WIP_KPM";
+        }
+
+        if(Q.blpm_formed == 1 && Q.blpm_r_coa == 1)
+        {
+            Q.agriculture_minister_party = 7;
+            Q.agriculture_minister = "WIP_BLPM";
+        }
+
+        if(Q.dvp_r_coa == 1)
+        {
+            Q.agriculture_minister_party = 9;
+            Q.agriculture_minister = "WIP_LDP";
+        }
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.agriculture_minister_party = 5;
+            Q.agriculture_minister = "WIP_FVP";
+        }
+        
+        if(Q.z_r_coa == 1)
+        {
+            Q.agriculture_minister_party = 8;
+            Q.agriculture_minister = "WIP_GDSU";
+        }
+
+        if(Q.asum_formed == 1 && Q.asum_r_coa == 1)
+        {
+            Q.agriculture_minister_party = 2;
+            Q.agriculture_minister = "WIP_ASUM";
+        }
+    }
+
+    if(Q.foreign_minister_party != 3)
+    {
+        Q.foreign_minister_party = 10;
+        Q.foreign_minister = "WIP_I";
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.foreign_minister_party = 5;
+            Q.foreign_minister = "WIP_FVP";
+        }
+
+        if(Q.z_r_coa == 1)
+        {
+            Q.foreign_minister_party = 8;
+            Q.foreign_minister = "WIP_GDSU";
+        }
+
+        if(Q.spm_formed == 1 && Q.spm_r_coa == 1)
+        {
+            Q.foreign_minister_party = 4;
+            Q.foreign_minister = "WIP_SPM";
+        }
+
+        if(Q.blpm_formed == 1 && Q.blpm_r_coa == 1)
+        {
+            Q.foreign_minister_party = 7;
+            Q.foreign_minister = "WIP_BLPM";
+        }
+
+        if(Q.dvp_r_coa == 1)
+        {
+            Q.foreign_minister_party = 9;
+            Q.foreign_minister = "WIP_LDP";
+        }
+
+    }
+
+    if(Q.culture_minister_party != 3)
+    {
+        Q.culture_minister_party = 10;
+        Q.culture_minister = "WIP_I";
+
+        if(Q.sapd_formed == 1 && Q.sapd_r_coa == 1)
+        {
+            Q.culture_minister_party = 1;
+            Q.culture_minister = "WIP_KPM";
+        }
+
+        if(Q.blpm_formed == 1 && Q.blpm_r_coa == 1)
+        {
+            Q.culture_minister_party = 7;
+            Q.culture_minister = "WIP_BLPM";
+        }
+
+        if(Q.dvp_r_coa == 1)
+        {
+            Q.culture_minister_party = 9;
+            Q.culture_minister = "WIP_LDP";
+        }
+
+        if(Q.ppu_r_coa == 1)
+        {
+            Q.culture_minister_party = 8;
+            Q.culture_minister = "WIP_PPU";
+        }
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.culture_minister_party = 5;
+            Q.culture_minister = "WIP_FVP";
+        }
+
+        if(Q.spm_formed == 1 && Q.spm_r_coa == 1)
+        {
+            Q.culture_minister_party = 4;
+            Q.culture_minister = "WIP_SPM";
+        }
+        
+        if(Q.z_r_coa == 1)
+        {
+            Q.culture_minister_party = 8;
+            Q.culture_minister = "WIP_GDSU";
+        }
+    }
+
+    if(Q.justice_minister_party != 3)
+    {
+        Q.justice_minister_party = 10;
+        Q.justice_minister = "WIP_I";
+
+        if(Q.z_r_coa == 1)
+        {
+            Q.justice_minister_party = 8;
+            Q.justice_minister = "WIP_GDSU";
+        }
+
+        if(Q.dvp_r_coa == 1)
+        {
+            Q.justice_minister_party = 9;
+            Q.justice_minister = "WIP_LDP";
+        }
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.justice_minister_party = 5;
+            Q.justice_minister = "WIP_FVP";
+        }
+
+        if(Q.spm_formed == 1 && Q.spm_r_coa == 1)
+        {
+            Q.justice_minister_party = 4;
+            Q.justice_minister = "WIP_SPM";
+        }
+        
+        if(Q.blpm_formed == 1 && Q.blpm_r_coa == 1)
+        {
+            Q.justice_minister_party = 7;
+            Q.justice_minister = "WIP_BLPM";
+        }
+    }
+
+    if(Q.economic_minister_party != 3)
+    {
+        Q.economic_minister_party = 10;
+        Q.economic_minister = "WIP_I";
+
+        if(Q.z_r_coa == 1)
+        {
+            Q.economic_minister_party = 8;
+            Q.economic_minister = "WIP_GDSU";
+        }
+
+        if(Q.dvp_r_coa == 1)
+        {
+            Q.economic_minister_party = 9;
+            Q.economic_minister = "WIP_LDP";
+        }
+
+        if(Q.blpm_formed == 1 && Q.blpm_r_coa == 1)
+        {
+            Q.economic_minister_party = 7;
+            Q.economic_minister = "WIP_BLPM";
+        }
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.economic_minister_party = 5;
+            Q.economic_minister = "WIP_FVP";
+        }
+
+        if(Q.sapd_formed == 1 && Q.sapd_r_coa == 1)
+        {
+            Q.economic_minister_party = 1;
+            Q.economic_minister = "WIP_KPM";
+        }
+
+        if(Q.spm_formed == 1 && Q.spm_r_coa == 1)
+        {
+            Q.economic_minister_party = 4;
+            Q.economic_minister = "WIP_SPM";
+        }
+        
+        if(Q.z_r_coa == 1)
+        {
+            Q.economic_minister_party = 8;
+            Q.economic_minister = "WIP_GDSU";
+        }
+    }
+
+    if(Q.finance_minister_party != 3)
+    {
+        Q.finance_minister_party = 10;
+        Q.finance_minister = "WIP_I";
+
+
+        if(Q.dvp_r_coa == 1)
+        {
+            Q.finance_minister_party = 9;
+            Q.finance_minister = "WIP_LDP";
+        }
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.finance_minister_party = 5;
+            Q.finance_minister = "WIP_FVP";
+        }
+
+        if(Q.spm_formed == 1 && Q.spm_r_coa == 1)
+        {
+            Q.finance_minister_party = 4;
+            Q.finance_minister = "WIP_SPM";
+        }
+        
+        if(Q.z_r_coa == 1)
+        {
+            Q.finance_minister_party = 8;
+            Q.finance_minister = "WIP_GDSU";
+        }
+
+        if(Q.blpm_formed == 1 && Q.blpm_r_coa == 1)
+        {
+            Q.finance_minister_party = 7;
+            Q.finance_minister = "WIP_BLPM";
+        }
+    }
+
+    if(Q.interior_minister_party != 3)
+    {
+        Q.interior_minister_party = 10;
+        Q.interior_minister = "WIP_I";
+
+        if(Q.sapd_formed == 1 && Q.sapd_r_coa == 1)
+        {
+            Q.interior_minister_party = 1;
+            Q.interior_minister = "WIP_KPM";
+        }
+
+        if(Q.blpm_formed == 1 && Q.blpm_r_coa == 1)
+        {
+            Q.interior_minister_party = 7;
+            Q.interior_minister = "WIP_BLPM";
+        }
+
+        if(Q.dvp_r_coa == 1)
+        {
+            Q.interior_minister_party = 9;
+            Q.interior_minister = "WIP_LDP";
+        }
+
+        if(Q.spm_formed == 1 && Q.spm_r_coa == 1)
+        {
+            Q.interior_minister_party = 4;
+            Q.interior_minister = "WIP_SPM";
+        }
+
+        if(Q.vsp_r_coa == 1)
+        {
+            Q.interior_minister_party = 10;
+            Q.interior_minister = "WIP_VSP";
+        }
+        
+        if(Q.z_r_coa == 1)
+        {
+            Q.interior_minister_party = 8;
+            Q.interior_minister = "WIP_GDSU";
+        }
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.interior_minister_party = 5;
+            Q.interior_minister = "WIP_FVP";
+        }
+    }
+
+    if(Q.labor_minister_party != 3)
+    {
+        Q.labor_minister_party = 10;
+        Q.labor_minister = "WIP_I";
+
+        if(Q.blpm_formed == 1 && Q.blpm_r_coa == 1)
+        {
+            Q.labor_minister_party = 7;
+            Q.labor_minister = "WIP_BLPM";
+        }
+
+        if(Q.dvp_r_coa == 1)
+        {
+            Q.labor_minister_party = 9;
+            Q.labor_minister = "WIP_LDP";
+        }
+
+        if(Q.ddp_r_coa == 1)
+        {
+            Q.labor_minister_party = 5;
+            Q.labor_minister = "WIP_FVP";
+        }
+        
+        if(Q.z_r_coa == 1)
+        {
+            Q.labor_minister_party = 8;
+            Q.labor_minister = "WIP_GDSU";
+        }
+
+        if(Q.vsp_r_coa == 1)
+        {
+            Q.labor_minister_party = 10;
+            Q.labor_minister = "WIP_VSP";
+        }
+
+        if(Q.spm_formed == 1 && Q.spm_r_coa == 1)
+        {
+            Q.labor_minister_party = 4;
+            Q.labor_minister = "WIP_SPM";
+        }
+
+        if(Q.sapd_formed == 1 && Q.sapd_r_coa == 1)
+        {
+            Q.labor_minister_party = 1;
+            Q.labor_minister = "WIP_KPM";
+        }
+        
+    }
+
+!}
+
+The coalition agreement is set. We can finnaly begin to govern. 
+
