@@ -911,7 +911,7 @@ Coalition Demands [? if liberal_coa >= 0: Liberals demand concessions. (We must 
 -@sucess: Our negotiations were sucessful and we can now move on to creating our Government.
 
 @break_kpm
-view-if: kpm_ally == 1; 
+view-if: kpm_ally == 1
 subtitle: This will Mean the betrayl of our ideas and end of Socialist Allience
 on-arrival: kpm_ally = 0; coa_tention -= 15; liberal_coa -= 1;
 go-to: coa_decisions
@@ -925,7 +925,7 @@ go-to: coa_decisions
 concoede
 
 @bribe
-choose-if: resources >= 2; 
+choose-if: resources >= 2
 unavailable-subtitle: Bribery is Expensive...
 subtitle: Some money always can smothen the negotiations. 
 on-arrival: coa_tention -= 5; state_corruption += 1; resources -= 2;
