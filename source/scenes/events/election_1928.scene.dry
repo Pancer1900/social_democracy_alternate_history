@@ -548,12 +548,10 @@ There are some potential coalition arrangements.
 -@zelt_whide: We can try a wide <span style="color: #dc0200;">Zel</span><span style="color: #ddd500;">tb</span><span style="color: #48b94a;">rin</span> coalition. 
 -@grand: Maybe the reactionary Grand coalition? 
 
-# LIBERAL COALITIONS
 
 -@lib: The Liberal coalition can be formed. 
 -@lib_whide: The liberals can form a wide coalition. 
 
-# RIGHT COALITIONS
 
 -@cent_right: Center right coalition could form. 
 -@right: A reactionary Right wing coalition could form.
@@ -564,7 +562,6 @@ There are some potential coalition arrangements.
 
 -@coalition: Maybe we can try some other coalition?
 
-# OPPOSITION COALITIONS - RIGHT
 
 @no_majority
 view-if: anti_democratic_coalition_r >= 50 or coalition_fail == 1
