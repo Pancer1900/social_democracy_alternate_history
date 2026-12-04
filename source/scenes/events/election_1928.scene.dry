@@ -911,7 +911,7 @@ Coalition Demands [? if liberal_coa >= 0: Liberals demand concessions. (We must 
 -@sucess: Our negotiations were sucessful and we can now move on to creating our Government.
 
 @break_kpm
-view-if: kpm_ally = 1; 
+view-if: kpm_ally == 1; 
 subtitle: This will Mean the betrayl of our ideas and end of Socialist Allience
 on-arrival: kpm_ally = 0; coa_tention -= 15; liberal_coa -= 1;
 go-to: coa_decisions
@@ -934,7 +934,7 @@ go-to: coa_decisions
 Bribe
 
 @give_up_chancelor
-view-if: give_up_chancelor = 0
+view-if: give_up_chancelor == 0
 on-arrival: give_up_chancelor = 1; coa_tention -= 5; liberal_coa -= 1;
 subtitle: We can give up on the position of Chancelor to boost our further negotiations.
 go-to: coa_decisions
@@ -942,14 +942,14 @@ go-to: coa_decisions
 give_up_chancelor
 
 @give_up_chancelor_2
-view-if: give_up_chancelor = 1
+view-if: give_up_chancelor == 1
 on-arrival: give_up_chancelor = 0; coa_tention += 5; liberal_coa += 1;
 go-to: coa_decisions
 
 give_up_chancelor
 
 @give_up_eco
-view-if: give_up_eco = 0 and promice_nationalisation = 0
+view-if: give_up_eco == 0 and promice_nationalisation == 0
 subtitle: We can fully give up on the ministries of Economy and Finance to boost our further negotiations. [? if liberal_reconciliation <= 14 and (z_r_coa > 0 or ldp_r_coa > 0): Liberals insist that we do not touch the economic minstries and giving up on them might be easier, but we can try to fight for them.?]
 on-arrival: give_up_eco = 1; coa_tention -= 10; liberal_coa -= 1; coa_tention += 5 if liberal_reconciliation <= 14
 go-to: coa_decisions
@@ -964,7 +964,7 @@ go-to: coa_decisions
 give_up_eco
 
 @promice_nationalisation
-view-if: promice_nationalisation = 0 and give_up_eco = 0
+view-if: promice_nationalisation == 0 and give_up_eco == 0
 subtitle: We can promice to not puruse nationalisation plans, yet we can use other economic ways to push our agenda.
 on-arrival: promice_nationalisation = 1; coa_tention -= 5; liberal_coa -= 1;
 go-to: coa_decisions
@@ -972,14 +972,14 @@ go-to: coa_decisions
 promice_nationalisation
 
 @promice_nationalisation_2
-view-if: promice_nationalisation = 1
+view-if: promice_nationalisation == 1
 on-arrival: promice_nationalisation = 1; coa_tention -= 5; liberal_coa -= 1; 
 go-to: coa_decisions
 
 promice_nationalisation
 
 @promice_culture
-view-if: gdsu_r_coa > 0 and promice_culture = 0;
+view-if: gdsu_r_coa > 0 and promice_culture == 0;
 subtitle: This will certanly apease the <span style="color: #48ba48;">GDSU</span>.
 on-arrival: promice_culture = 1; coa_tention -= 8; liberal_coa -= 1;
 go-to: coa_decisions
@@ -987,14 +987,14 @@ go-to: coa_decisions
 promice_culture
 
 @promice_culture_2
-view-if: gdsu_r_coa > 0 and promice_culture = 1
+view-if: gdsu_r_coa > 0 and promice_culture == 1
 on-arrival: promice_culture = 1; coa_tention += 8; liberal_coa += 1;
 go-to: coa_decisions
 
 promice_culture
 
 @promice_traditions
-view-if: (gdsu_r_coa > 0 or ldp_r_coa > 0) and promice_traditions = 0;
+view-if: (gdsu_r_coa > 0 or ldp_r_coa > 0) and promice_traditions == 0;
 subtitle: This will certanly apease the <span style="color: #48ba48;">GDSU</span>.
 on-arrival: promice_traditions = 1; coa_tention -= 8; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1002,14 +1002,14 @@ go-to: coa_decisions
 promice_culture
 
 @promice_traditions_2
-view-if: promice_traditions = 1
+view-if: promice_traditions == 1
 on-arrival: promice_traditions = 0; coa_tention += 8; liberal_coa += 1;
 go-to: coa_decisions
 
 promice_culture
 
 @promice_land
-view-if: promice_land = 0;
+view-if: promice_land == 0;
 subtitle: We can give up our plans of a radical land reform. (this will enrage agrarians)
 on-arrival: promice_land = 1; coa_tention -= 8; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1017,14 +1017,14 @@ go-to: coa_decisions
 promice_land
 
 @promice_land_2
-view-if: promice_land = 1;
+view-if: promice_land == 1;
 on-arrival: promice_land = 0; coa_tention += 8; liberal_coa += 1;
 go-to: coa_decisions
 
 promice_land
 
 @promice_budget
-view-if: promice_budget = 0;
+view-if: promice_budget == 0;
 subtitle: This will restict us in our spending plans.
 on-arrival: promice_budget = 1; coa_tention -= 8; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1032,14 +1032,14 @@ go-to: coa_decisions
 promice_budget
 
 @promice_budget_2
-view-if: promice_budget = 1;
+view-if: promice_budget == 1;
 on-arrival: promice_budget = 0; coa_tention += 8; liberal_coa += 1;
 go-to: coa_decisions
 
 promice_budget
 
 @promice_internationale
-view-if: promice_internationale = 0;
+view-if: promice_internationale == 0;
 subtitle: We can give up our foreign policy. (this will be our break with the Internationale)
 on-arrival: promice_internationale = 1; coa_tention -= 5; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1047,14 +1047,14 @@ go-to: coa_decisions
 promice_internationale
 
 @promice_internationale_2
-view-if: promice_internationale = 0;
+view-if: promice_internationale == 0;
 on-arrival: promice_internationale = 0; coa_tention -= 5; liberal_coa += 1;
 go-to: coa_decisions
 
 promice_internationale
 
 @promice_army
-view-if: promice_army = 0;
+view-if: promice_army == 0;
 subtitle: We can promice to not interfer with the state forces and army affairs.
 on-arrival: promice_army = 1; coa_tention -= 8; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1062,7 +1062,7 @@ go-to: coa_decisions
 promice_army
 
 @promice_army_2
-view-if: promice_army = 1;
+view-if: promice_army == 1;
 on-arrival: promice_army = 0; coa_tention += 8; liberal_coa += 1;
 go-to: coa_decisions
 
@@ -1070,7 +1070,7 @@ promice_army
 
 
 @promice_paramilitaries
-view-if: promice_paramilitaries = 0;
+view-if: promice_paramilitaries == 0;
 subtitle: We can promice to protect Liberal Paramiltary 
 on-arrival: promice_paramilitaries = 1; coa_tention -= 5; liberal_coa -= 1;
 go-to: coa_decisions
@@ -1079,7 +1079,7 @@ promice_paramilitaries
 
 
 @promice_paramilitaries_2
-view-if: promice_paramilitaries = 1;
+view-if: promice_paramilitaries == 1;
 on-arrival: promice_paramilitaries = 0; coa_tention += 5; liberal_coa -= 1;
 go-to: coa_decisions
 
