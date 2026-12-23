@@ -563,7 +563,7 @@ subtitle: There is no vaiable Majority, the President will now face a dilema. He
 
 @spd
 view-if: spd_r >= 50
-subtitle: We have enough seats to form our own single Socialist goverment!
+subtitle: We have enough seats to form our own Socialist goverment!
 go-to: chancellor
 
 @left
