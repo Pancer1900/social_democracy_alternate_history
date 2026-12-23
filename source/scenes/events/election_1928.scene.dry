@@ -1468,9 +1468,9 @@ The negotiations stall and the Liberals and the Right are too confliced to make 
 
 
 @right
-view-if: liberal_coalition_r >= 45
+view-if: liberal_coalition >= 45
 subtitle: <span style="color: #caa58b;">[+ dvp_name +]</span> + <span style="color: #1b7035;">LTP</span> + <span style="color: #8c1a16;">MTU</span> + others + <span style="color: #3F7BC1;">MNVP</span> [? if gnvp_formed = 1 : + <span style="color: #774ae2;">GNVP</span> ?] ([+ right_coalition +]%)
-choose-if: liberal_coalition_r >= 50 and liberal_right >= 40
+choose-if: liberal_coalition >= 50 and liberal_right >= 40
 unavailable-subtitle: [? if liberal_right <= 40: Liberals are too conflicted to form a coherent goverment ?]
 on-arrival: {! 
 
@@ -1713,16 +1713,16 @@ Q.pro_republic -= 2;
 # OPPOSITION COALITIONS - LIB
 
 @lib
-view-if: liberal_coalition_r >= 45 
+view-if: liberal_coalition >= 45 
 subtitle: <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span> + <span style="color: #4a9fde;">PPU</span> + [? if blpm_formed = 1 : + <span style="color: #00e8ff;">BLPM</span> ?] <span style="color: #caa58b;">[+ dvp_name +]</span> ([+ liberal_coalition +]%)
-choose-if: liberal_coalition_r >= 50 and liberal_unity >= 40
+choose-if: liberal_coalition >= 50 and liberal_unity >= 40
 unavailable-subtitle: [? if liberal_unity <= 40: Liberals are too conflicted to form a coherent goverment ?]
 go-to: liberal_succed if (liberal_allience - fvp_ideology - ldp_ideology + liberal_unity/10 - 1) <= 0; liberal_failed if (liberal_allience - fvp_ideology - ldp_ideology + 2) > 0
 
 @lib_whide
-view-if: liberal_coalition_r >= 45
+view-if: liberal_coalition >= 45
 subtitle: <span style="color: #ddd500;">FVP</span> + <span style="color: #87c4df;">TEL</span> + <span style="color: #48b94a;">GDSU</span> + <span style="color: #4a9fde;">PPU</span> + <span style="color: #caa58b;">[+ dvp_name +]</span> + [? if blpm_formed = 1 : + <span style="color: #00e8ff;">BLPM</span> ?]<span style="color: #1b7035;">LTP</span> + others ([+ wide_liberal_coalition +]%)
-choose-if: liberal_coalition_r >= 50 and liberal_unity >= 40
+choose-if: liberal_coalition >= 50 and liberal_unity >= 40
 unavailable-subtitle: [? if liberal_unity <= 40: Liberals are too conflicted to form a coherent goverment ?]
 go-to: liberal_succed if (liberal_allience - fvp_ideology - ldp_ideology + liberal_unity/10 - 2) <= 0; liberal_failed if (liberal_allience - fvp_ideology - ldp_ideology + 2) > 0
 
