@@ -561,6 +561,10 @@ There are some potential coalition arrangements.
 view-if: anti_democratic_coalition_r >= 50 or coalition_fail == 1
 subtitle: There is no vaiable Majority, the President will now face a dilema. He can try a presidential cabinet or call for a new election.
 
+@spd
+view-if: spd_r >= 50
+subtitle: We have enough seats to form our own single Socialist goverment!
+go-to: chancellor
 
 @left
 subtitle: <span style="color: #dc0200;">**[+ spd_name +]**</span>[? if sapd_formed : + <span style="color: #940000;">KPM</span> ?][? if asum_formed: + <span style="color: #dd5b00;">ASUM</span> ?][? if spm_formed : + <span style="color: #ff1919;">SPM</span> ?] + <span style="color: #ff7b00;">VSP</span> ([+ left_coalition +]%)
@@ -754,7 +758,18 @@ go-to: coalition
 
 @gdsu_gov_drop
 view-if: gdsu_r_coa = 1
-on-arrival: asum_r_coa = 0; custom_coalition_r -= z_r; kpm_coa -= 5 if gdsu_ideology >= 2; kpm_coa += 15;
+on-arrival: gdsu_r_coa = 0; custom_coalition_r -= z_r; kpm_coa -= 5 if gdsu_ideology >= 2; kpm_coa += 15;
+go-to: coalition
+
+@gdsu_tol
+view-if: gdsu_coa >= 45
+choose-if: gdsu_coa >= 55 and gdsu_r_coa = 0
+on-arrival: gdsu_r_coa = 2; custom_coalition_r -= z_r; kpm_coa += 4 if gdsu_ideology >= 2; kpm_coa -= 12;
+go-to: coalition
+
+@gdsu_tol_drop
+view-if: gdsu_r_coa = 2
+on-arrival: gdsu_r_coa = 0; custom_coalition_r -= z_r; kpm_coa -= 4 if gdsu_ideology >= 2; kpm_coa += 12;
 go-to: coalition
 
 @ppu_gov
